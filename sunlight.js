@@ -27,55 +27,22 @@ if(typeof document!=='undefined' && new URLSearchParams(location.search).has('su
  $('sunControls').hidden=false
  $('sunPanel').hidden=false
  views['Front foyer']=[16.3,50.5,5.25,16,39,3.9]
- views['Foyer · living']=[15.7,50.4,5.25,8,38,3.8]
- views['Foyer · dining']=[17,49.2,5.25,24,42,3.7]
- views['Foyer · stairs']=[15.3,49,5.25,6,57,7]
- let photoMode=false
  const still=document.createElement('img')
  still.id='sunStill';still.alt='Front foyer looking toward the living and dining rooms';still.hidden=true
  views['Living → dining']=[11,38,5.25,24,42,3.75]
  views['Living → stairs']=[10,43.5,5.25,8.5,56,6.4]
+ views['Dining → living · west windows']=[18.8,39,5.4,4,38.5,11]
  const selector=$('photoAngle')
- const images={foyer:'studies/foyer-sun.jpg',dining:'studies/dining-sun.jpg',stairs:'studies/stairs-sun.jpg'}
+ const images={living:'studies/living-sun.jpg',foyer:'studies/foyer-sun.jpg',dining:'studies/dining-sun.jpg',stairs:'studies/stairs-sun.jpg'}
  selector.onchange=camera
- still.onload=()=>{if(photoMode)still.hidden=false}
- still.onerror=()=>switchMode(false)
- const dark=new T.Color(0)
- const mask=new T.MeshLambertMaterial({color:0xffffff})
- const original=new Map()
- function switchMode(on){
-  if(on===photoMode)return
-  photoMode=on
-  keys.clear();drag=null
-  if(on){
-   const match=Array.from(selector.options).find(o=>o.text===$('angle').value)
-   if(match)selector.value=match.value
-   canvas.before(still)
-   for(const m of S.children)if(m.isMesh&&!windows.some(o=>o.m===m)){
-    original.set(m,m.material)
-    m.material=mask
-   }
-  }else{
-   for(const [m,material] of original)m.material=material
-   original.clear()
-   still.remove()
-   const url=new URL(location.href)
-   url.searchParams.delete('photo')
-   if(location.protocol!=='file:')history.replaceState(null,'',url)
-  }
-  document.body.classList.toggle('still',on)
-  selector.parentElement.hidden=$('stillNote').hidden=!on
-  $('angle').parentElement.hidden=on
-  $('stillMode').setAttribute('aria-pressed',on)
-  $('modelMode').setAttribute('aria-pressed',!on)
-  camera();updateSun()
- }
- $('stillMode').onclick=()=>switchMode(true)
- $('modelMode').onclick=()=>switchMode(false)
+ document.body.classList.add('still')
+ canvas.before(still)
+ still.onload=()=>{still.hidden=false;$('warn').textContent=''}
+ still.onerror=()=>{$('warn').textContent='Photo unavailable. Please select another viewpoint.'}
+ const requested=new URLSearchParams(location.search).get('photo')
+ if(Object.hasOwn(images,requested))selector.value=requested
  function camera(){
-  if(photoMode){
    const name=selector.selectedOptions[0].text
-   $('angle').value=name
    go(name)
    if(still.getAttribute('src')!==images[selector.value]){
     still.hidden=true
@@ -86,16 +53,10 @@ if(typeof document!=='undefined' && new URLSearchParams(location.search).has('su
    url.searchParams.set('photo',selector.value)
    if(location.protocol!=='file:')history.replaceState(null,'',url)
    const w=Math.min(canvas.parentElement.clientWidth,canvas.parentElement.clientHeight*1.5)
-   C.aspect=1.5;C.fov=selector.value==='foyer'?80:75;C.updateProjectionMatrix()
+   C.aspect=1.5;C.fov=selector.value==='living'?88:selector.value==='foyer'?80:75;C.updateProjectionMatrix()
    R.setSize(w,w/1.5)
    still.style.width=w+'px';still.style.height=w/1.5+'px'
-   return
-  }
-  go($('angle').value)
-  C.fov=Math.min(111,2*Math.atan(Math.tan(56*Math.PI/180)/C.aspect)*180/Math.PI+10)
-  resize()
  }
- $('angle').onchange=camera
  onresize=camera
  camera()
  S.updateMatrixWorld(true)
@@ -140,6 +101,10 @@ if(typeof document!=='undefined' && new URLSearchParams(location.search).has('su
   }
   return count/points.length
  }
+ const mask=new T.MeshLambertMaterial({color:0xffffff})
+ for(const m of S.children)if(m.isMesh)m.material=mask
+ fill.intensity=0
+ S.background.set(0)
  const clock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')
  const slider=$('minute'),season=$('season')
  const target=sun.target.position.set(16,8,46)
@@ -159,25 +124,13 @@ if(typeof document!=='undefined' && new URLSearchParams(location.search).has('su
    const source=$('source').value
    const off=source!=='all'&&source!==o.group&&!(source==='stairs'&&o.group.startsWith('stair'))
    o.m.castShadow=off
-   o.m.material=off?mat('#817d70'):mat(glass)
+   o.m.material=mat('#000000')
    if(off)screens.push(o)
   }
-  if(photoMode){
-   for(const o of windows)o.m.material=mat('#000000')
-   still.style.filter='brightness('+(.34+.51*Math.sqrt(Math.max(0,p.y)))+')'
-  }
+  still.style.filter='brightness('+(.34+.51*Math.sqrt(Math.max(0,p.y)))+')'
   sun.position.copy(target).addScaledVector(v,85)
-  sun.intensity=p.dni*tau/420
-  sun.color.set(p.alt<12?0xffc689:0xfff4df)
-  const light=Math.sqrt(Math.max(0,p.y))
-  fill.intensity=.12+.53*light
-  S.background.setRGB(.08+.6*light,.1+.7*light,.17+.83*light)
-  if(photoMode){
-   fill.intensity=0
-   S.background.copy(dark)
-   sun.intensity=p.dni*tau/740
-   sun.color.set(p.alt<18?0xff983f:0xffd68c)
-  }
+  sun.intensity=p.dni*tau/740
+  sun.color.set(p.alt<18?0xff983f:0xffd68c)
   R.shadowMap.needsUpdate=true;dirty=true
   ray.ray.direction.copy(v)
   const watts=p.dni*tau*Math.max(0,p.y)
@@ -219,12 +172,8 @@ if(typeof document!=='undefined' && new URLSearchParams(location.search).has('su
  $('noon').onclick=()=>{pause();slider.value=750;updateSun()}
  $('late').onclick=()=>{pause();slider.value=960;updateSun()}
  $('details').onclick=()=>{pause();$('method').showModal()}
- addEventListener('keydown',e=>{if(photoMode||e.target.matches('input,select')||$('method').open)e.stopImmediatePropagation()},true)
+ // Disable the tour's camera keys while keeping native form controls.
+ window.onkeydown=null
  dates()
- const requested=new URLSearchParams(location.search).get('photo')
- if(requested!==null){
-  if(Object.hasOwn(images,requested))$('angle').value=Array.from(selector.options).find(o=>o.value===requested).text
-  switchMode(true)
- }
  document.title='Sunlight simulator · Sirhind'
 }
