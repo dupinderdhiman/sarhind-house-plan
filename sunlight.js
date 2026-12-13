@@ -30,7 +30,45 @@ if(typeof document!=='undefined' && new URLSearchParams(location.search).has('su
  views['Foyer · living']=[15.7,50.4,5.25,8,38,3.8]
  views['Foyer · dining']=[17,49.2,5.25,24,42,3.7]
  views['Foyer · stairs']=[15.3,49,5.25,6,57,7]
+ let photoMode=false
+ const still=document.createElement('img')
+ still.id='sunStill';still.alt='Front foyer looking toward the living and dining rooms';still.hidden=true
+ canvas.before(still)
+ const dark=new T.Color(0)
+ const mask=new T.MeshLambertMaterial({color:0xffffff})
+ const original=new Map()
+ function switchMode(on){
+  if(on===photoMode)return
+  photoMode=on
+  keys.clear();drag=null
+  if(on){
+   still.src='studies/foyer-sun.jpg'
+   for(const m of S.children)if(m.isMesh&&!windows.some(o=>o.m===m)){
+    original.set(m,m.material)
+    m.material=mask
+   }
+  }else{
+   for(const [m,material] of original)m.material=material
+   original.clear()
+  }
+  document.body.classList.toggle('still',on)
+  still.hidden=$('stillNote').hidden=!on
+  $('angle').parentElement.hidden=on
+  $('stillMode').setAttribute('aria-pressed',on)
+  $('modelMode').setAttribute('aria-pressed',!on)
+  camera();updateSun()
+ }
+ $('stillMode').onclick=()=>switchMode(true)
+ $('modelMode').onclick=()=>switchMode(false)
  function camera(){
+  if(photoMode){
+   go('Front foyer')
+   const w=Math.min(canvas.parentElement.clientWidth,canvas.parentElement.clientHeight*1.5)
+   C.aspect=1.5;C.fov=80;C.updateProjectionMatrix()
+   R.setSize(w,w/1.5)
+   still.style.width=w+'px';still.style.height=w/1.5+'px'
+   return
+  }
   go($('angle').value)
   C.fov=Math.min(111,2*Math.atan(Math.tan(56*Math.PI/180)/C.aspect)*180/Math.PI+10)
   resize()
@@ -102,12 +140,22 @@ if(typeof document!=='undefined' && new URLSearchParams(location.search).has('su
    o.m.material=off?mat('#817d70'):mat(glass)
    if(off)screens.push(o)
   }
+  if(photoMode){
+   for(const o of windows)o.m.material=mat('#000000')
+   still.style.filter='brightness('+(.34+.51*Math.sqrt(Math.max(0,p.y)))+')'
+  }
   sun.position.copy(target).addScaledVector(v,85)
   sun.intensity=p.dni*tau/420
   sun.color.set(p.alt<12?0xffc689:0xfff4df)
   const light=Math.sqrt(Math.max(0,p.y))
   fill.intensity=.12+.53*light
   S.background.setRGB(.08+.6*light,.1+.7*light,.17+.83*light)
+  if(photoMode){
+   fill.intensity=0
+   S.background.copy(dark)
+   sun.intensity=p.dni*tau/740
+   sun.color.set(p.alt<18?0xff983f:0xffd68c)
+  }
   R.shadowMap.needsUpdate=true;dirty=true
   ray.ray.direction.copy(v)
   const watts=p.dni*tau*Math.max(0,p.y)
@@ -149,7 +197,8 @@ if(typeof document!=='undefined' && new URLSearchParams(location.search).has('su
  $('noon').onclick=()=>{pause();slider.value=750;updateSun()}
  $('late').onclick=()=>{pause();slider.value=960;updateSun()}
  $('details').onclick=()=>{pause();$('method').showModal()}
- addEventListener('keydown',e=>{if(e.target.matches('input,select')||$('method').open)e.stopImmediatePropagation()},true)
+ addEventListener('keydown',e=>{if(photoMode||e.target.matches('input,select')||$('method').open)e.stopImmediatePropagation()},true)
  dates()
+ if(new URLSearchParams(location.search).has('photo'))switchMode(true)
  document.title='Sunlight simulator · Sirhind'
 }
