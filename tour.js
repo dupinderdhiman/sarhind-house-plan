@@ -41,11 +41,8 @@ function wall(x,z,n,axis,holes=[],lo=0,hi=12,th=.5){
  }
  panel(prev,lo,n-prev,hi-lo)
 }
-const yardStart=S.children.length
 B(-70,-55,-.42,180,185,.2,'#ccd2bc');B(-22,-15,-.22,22,117,.08,'#878e8d');B(-20,79,-.22,100,21,.08,'#878e8d')
-B(0,0,-.13,32,79,.13,stone)
-for(const m of S.children.slice(yardStart))m.position.y-=1
-B(3,11,-1,29,52,1,'#eee5d8')
+B(0,0,-.16,32,79,.13,stone);B(3,11,-.03,29,52,.03,'#eee5d8')
 for(let x=4;x<32;x+=4)B(x,11,.002,.012,52,.002,'#d0c6b7')
 for(let z=11;z<63;z+=4)B(3,z,.002,29,.012,.002,'#d0c6b7')
 wall(3,62.5,9,0,[[1.25,7,9.5,9,'window',3]],0,22)
@@ -66,21 +63,16 @@ for(let [x,z,w,d] of [[3,11,29,.55],[31.5,11,.55,52],[12,62.5,20,.55],[3,11,.55,
 B(3,32,25,11,13,.14,stone);B(3,49.833,22,9,13.167,.14,stone)
 for(let x of [12.4,18.45])B(x,62.99,0,.5,.22,10.4,oak)
 B(12.4,62.99,10.15,6.55,.42,.25,oak)
-B(12,63,-1,7,3,1,stone);B(12,66,-1,7,1,.5,stone)
-B(12,63,10.5,7,3,.4,black);B(12,63,10.3,7,3,.2,oak)
-for(let x of [13,17.8])B(x,65,10.27,.25,.25,.03,white)
-B(15,7,-1,5,4,1,stone);B(16,6,-1,4,1,.5,stone)
-const gardenStart=S.children.length
-B(0,64,-.06,12,14,.07,green);B(12,67,-.06,4,11,.07,green);B(0,11,-.06,3,52,.07,green)
+B(0,64,-.06,16,14,.07,green);B(0,11,-.06,3,52,.07,green)
 for(let i=0;i<26;i++)B(.38,11.3+i*2,.02,2.2,1.38,.03,stone)
-for(let i=0;i<5;i++)B(16.1,67.05+2.38*i,0,3.7,2.28,.04,'#e9dfcb')
+for(let i=0;i<6;i++)B(16.1,63.3+2.6*i,0,3.7,2.5,.04,'#e9dfcb')
 function plant(x,z,h,r=1){
  B(x-.25,z-.25,h,.5,.5,r,oak)
  for(let i=0;i<12;i++){let a=i*2.4;O(x+Math.cos(a)*r*.4,z+Math.sin(a)*r*.4,h+r*(1+.65*Math.sin(i)),r*.92,r*.85,r*1.3,[green,'#587055','#94a770'][i%3])}
 }
 for(let j=0;j<10;j++)plant(1.5+1.45*j,77,0,.8)
 plant(4,69,0,3.4);plant(11,65,0,1);plant(21,2,0,1.7)
-for(const m of S.children.slice(gardenStart))m.position.y-=1
+
 // Room partitions and built-ins.
 for(const x of [14.5,20])wall(x,11.5,19,1,[[15.5,3,0,7.5,'open']])
 for(const x of [3.5,20.5])wall(x,30,11,0)
@@ -187,18 +179,11 @@ for (let x of [14.48,20.43]){
 }
 for(let z of [17,22,27])B(17.24,z,11.92,.48,.48,.07,white)
 light(17.5,20,11.8,.3)
-const laundryStart=S.children.length
 wall(23,0,9,0);wall(23,6.5,9,0);wall(23,0,7,1,[[3,3,0,7.5,'open']]);wall(31.5,0,7,1)
 for(let x of [26,28.6]){B(x,.55,0,2.5,2.4,3.2,white);O(x+1.24,2.95,1.6,1.84,.14,1.84,black)}
-for(const m of S.children.slice(laundryStart))m.position.y-=1
-function grade(x,z){
- if(x>=3&&x<=32&&z>=11&&z<=63 || x>=12&&x<=19&&z>=63&&z<=66 || x>=15&&x<=20&&z>=7&&z<=11)return 0
- if(x>=12&&x<=19&&z>66&&z<=67 || x>=16&&x<=20&&z>=6&&z<7)return -.5
- return -1
-}
 const views={
 South:[17,96,6,17,62,10],West:[-46,38,9,3,38,11],North:[17,-23,9,17,13,10],East:[82,38,10,32,38,11],
-'Front porch':[16.5,72,5.3,15.5,63,4],'Rear steps':[18,3,5.3,17,11,3],'Front corner':[ -14,89,10,14,49,9],Garden:[12,75,5.3,15,60,7],
+'Front approach':[16.5,72,5.3,15.5,63,4],'Rear entrance':[18,3,5.3,17,11,3],'Front corner':[ -14,89,10,14,49,9],Garden:[12,75,5.3,15,60,7],
 'Entry foyer':[15.6,52.4,5.3,15.6,62.5,4.75],'Entry · looking in':[16,61,5.3,15,35,5],Living:[18.4,41.7,5.3,9,35,5.6],'Living · looking up':[12,41,5,6,35,16],
 'Sofa view':[10,40.2,3.65,9,31,4.6],Dining:[16.4,42.4,5.25,29,42.5,3.7],Kitchen:[24.4,49.6,5.35,26,61,4],
 'Kitchen · sink':[27,55,5.35,20,51,3.3],Pantry:[26,55,5.3,29,49,4],Mandir:[23,33.5,5,31,33,4],
@@ -214,7 +199,7 @@ for(let name in photos)$('gallery').add(new Option(name,name))
 let yaw=0,pitch=0,dirty=true,drag,last=0
 function resize(){let w=canvas.parentElement.clientWidth,h=canvas.parentElement.clientHeight;C.aspect=w/h;C.updateProjectionMatrix();R.setSize(w,h,false);dirty=true}
 function go(name){
- const [x,z,h,u,v,y]=views[name];C.position.set(x,h+grade(x,z),z);yaw=Math.atan2(x-u,z-v);pitch=Math.atan2(y-C.position.y,Math.hypot(u-x,v-z));C.fov=Object.keys(views).indexOf(name)<4?Math.min(112,Math.max(53,2*Math.atan(.62/C.aspect)*180/Math.PI)):76
+ const [x,z,h,u,v,y]=views[name];C.position.set(x,h,z);yaw=Math.atan2(x-u,z-v);pitch=Math.atan2(y-h,Math.hypot(u-x,v-z));C.fov=Object.keys(views).indexOf(name)<4?Math.min(112,Math.max(53,2*Math.atan(.62/C.aspect)*180/Math.PI)):76
  $('places').value=name;$('tag').textContent=name;dirty=true;resize()
 }
 function showPhoto(name){
@@ -240,9 +225,7 @@ function frame(ms){
  let dt=Math.min(.05,(ms-last)/1000)*5;last=ms
  if(keys.size&&fig.hidden){
  const k=(a,b)=>Number(keys.has(a)||keys.has(b)),f=k('w','arrowup')-k('s','arrowdown'),r=k('d','arrowright')-k('a','arrowleft')
- const prevGrade=grade(C.position.x,C.position.z)
  C.position.x+=dt*(r*Math.cos(yaw)-f*Math.sin(yaw));C.position.z-=dt*(f*Math.cos(yaw)+r*Math.sin(yaw))
- C.position.y+=grade(C.position.x,C.position.z)-prevGrade
  if(f&&C.position.x>3.5&&C.position.x<12&&C.position.z>49.33&&C.position.z<62.5){
  let {x,z,y}=C.position
  if(z>=58.5&&y>7)C.position.y=5.25+12*rise
