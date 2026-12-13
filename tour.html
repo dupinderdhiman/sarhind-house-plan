@@ -62,8 +62,8 @@
 <dialog id="method"><form method="dialog"><button style="float:right">Close</button></form><h2>Reading the simulation</h2>
 <p>The rear faces about 3° east of true north from the supplied corners. The compass follows the plan, with the rear at the top. Azimuth is clockwise from true north. Sunrise and sunset use a −0.833° horizon. The direct beam starts above 0°.</p>
 <p>Sun angles use <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">NOAA’s solar equations</a> with rounded Sirhind coordinates (30.62° N, 76.37° E). A <a href="https://www.pveducation.org/pvcdrom/properties-of-sunlight/air-mass">clear-sky air mass model</a> estimates beam strength at sea level. We multiply by the surface incidence cosine and assumed glass transmission. West and south numbers are potential transmission per square metre before shading or window isolation.</p>
-<p>Rays from a 6″ floor grid and 3″ table and landing grids test the 3D model for obstructions. Averages include shaded samples as zero. The divider is folded. Furniture casts shadows. The floor grid sits just above rugs.</p>
+<p>Rays from a 6″ floor grid and 3″ table and landing grids test the 3D model for obstructions. Averages include shaded samples as zero. The divider is omitted from this view. Furniture casts shadows. The floor grid sits just above rugs.</p>
 <p>The default 60% transmission is an assumption. The image uses ambient fill for visibility. Results exclude diffuse light, reflections, weather, neighboring buildings and boundary walls. These estimates describe direct solar energy, not room illuminance or temperature. Verify orientation and glazing before making design decisions.</p></dialog>
 <script>document.getElementById('samples').innerHTML=['Living floor','Dining floor','Dining table','Stair landing'].map((s,i)=>'<tr><td>'+s+'<progress id="bar'+i+'" max="1"></progress></td><td id="area'+i+'"></td><td id="mean'+i+'"></td></tr>').join('')</script>
-<script src="three.min.js"></script><script src="tour.js"></script>
+<script src="three.min.js"></script><script src="tour.js?v=grey1"></script>
 <script src="sunlight.js"></script>

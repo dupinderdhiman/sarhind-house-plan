@@ -137,16 +137,63 @@ B(5.05,34,.01,10.3,8.7,.06,'#d6bea0')
 cabinet(5,30.5,9,1.5,1.4);B(5.25,30.51,1.4,8.5,.21,7.5,oak)
 B(6.5,30.76,2.86,6,.17,3.4,'#151d22')
 for(let x of [5.8,13.2])plant(x,31.5,1.4,.49)
-B(5,39.5,.1,10,3,1.28,'#c9b9a8');B(5,36,.1,3,4,1.28,'#c9b9a8')
-for(let i=0;i<4;i++){B(5.45+i*2.28,39.5,1.38,2.21,2.5,.46,white);B(5.45+i*2.28,41.9,1.38,2.21,.57,1.72,'#e5d8c7')}
-for(let z of [36,37.73])B(5.4,z,1.39,2.56,1.68,.44,white)
-B(5,36,1.38,.44,6.5,1.64,white);B(14.68,39.5,1,.32,3,1.4,white)
-for(let x of [6.5,13.5])B(x-.65,41.44,1.8,1.3,.4,1.2,green).rotation.z=.2
+// Upholstered sectional, 10′ wide with a 6′6″ return. Dimensions in feet.
+function sectional(){
+ const weave=document.createElement('canvas');weave.width=weave.height=128
+ const g=weave.getContext('2d')
+ for(let j=0;j<128;j++)for(let i=0;i<128;i++){
+  const n=218+((i*37+j*19+i*j)%21)+((i+j)%2)*16
+  g.fillStyle='rgb('+[n,n,n].join(',')+')';g.fillRect(i,j,1,1)
+ }
+ const fabrics=new Map()
+ function pad(x,z,h,w,d,t,r,color,tilt=0,lean=0){
+  const geo=new T.BoxGeometry(w,t,d,9,9,9),pos=geo.attributes.position
+  const half=new T.Vector3(w/2,t/2,d/2),core=half.clone().addScalar(-r)
+  const pt=new T.Vector3(),normal=new T.Vector3(),colors=[]
+  for(let i=0;i<pos.count;i++){
+   pt.fromBufferAttribute(pos,i)
+   // Concentrate subdivisions around the upholstery edges.
+   for(const a of ['x','y','z'])pt[a]=half[a]*Math.sin(Math.PI*.5*pt[a]/half[a])
+   const center=pt.clone().clamp(core.clone().negate(),core)
+   normal.subVectors(pt,center).normalize()
+   pt.copy(center).addScaledVector(normal,r)
+   pos.setXYZ(i,pt.x,pt.y,pt.z)
+   geo.attributes.normal.setXYZ(i,normal.x,normal.y,normal.z)
+   const shade=.8+.19*pt.y/half.y+.07*normal.y
+   colors.push(shade,shade,shade)
+   geo.attributes.uv.setXY(i,geo.attributes.uv.getX(i)*w,geo.attributes.uv.getY(i)*Math.max(t,d))
+  }
+  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+  if(!fabrics.has(color)){
+   const tex=new T.CanvasTexture(weave);tex.wrapS=tex.wrapT=T.RepeatWrapping
+   fabrics.set(color,new T.MeshStandardMaterial({color,map:tex,roughness:1,vertexColors:true}))
+  }
+  const m=new T.Mesh(geo,fabrics.get(color))
+  m.position.set(x+w/2,h+t/2,z+d/2);m.rotation.set(tilt,0,lean)
+  m.castShadow=m.receiveShadow=true;S.add(m)
+ }
+ const base='#626972',seat='#a0a6ae',back='#888f99'
+ B(5.22,39.69,.08,9.56,2.59,.26,'#343637');B(5.22,36.22,.08,2.56,3.5,.26,'#343637')
+ pad(5,39.5,.31,10,3,.79,.095,base)
+ pad(5,36,.31,3,3.5,.79,.095,base)
+ for(let i=0;i<4;i++)pad(5+i*2.5,42.08,1.05,2.49,.42,1.49,.105,'#777e88')
+ for(let i=0;i<4;i++){
+  const x=5.48+i*2.27
+  pad(x,39.52,1.1,2.24,2.48,.52,.145,seat)
+  pad(x,41.42,1.51,2.24,.59,1.49,.195,back,.15)
+ }
+ for(let z of [36.02,37.76])pad(5.48,z,1.1,2.5,1.71,.52,.14,seat)
+ pad(5,36,1.05,.45,6.1,1.19,.14,back)
+ pad(14.57,39.5,1.05,.43,2.6,1.19,.14,back)
+ for(let i=0;i<3;i++)pad(5.48,36.05+1.77*i,1.53,.55,1.73,1.39,.18,back,0,.12)
+ pad(6.04,40.93,1.66,1.34,.47,1.32,.21,'#566861',.23,.16)
+ pad(12.94,40.97,1.65,1.4,.47,1.28,.21,'#d5c2a7',.26,-.15)
+}
+sectional()
 B(8.4,36.36,.08,3.2,1.28,1,oak);B(8,36,1.08,4,2,.24,stone);plant(10.9,37,1.32,.37)
 for(let i=0;i<7;i++){let x=9+Math.sin(i*4)*1.87,z=37+Math.cos(i*4)*1.6,h=10+i*.8;B(x,z,h,.033,.033,24-h,brass);O(x,z,h,.92,.92,.92,'#fff2ce')}
 light(10,37,15,.45);light(16,51)
 cabinet(12,54,.82,4,2.7,true);B(12,54,2.7,.14,4,4,'#b7caca')
-for(let i=0;i<6;i++)B(11.25+i*.12,42.83,0,.09,1.4,8,oak)
 const rise=13/21
 for(let j=0;j<11;j++){
  B(3.5,49+1/3+j*5/6,0,4,5/6,rise*(j+1)-.08,white);B(3.5,49+1/3+j*5/6,rise*(j+1)-.08,4,.84,.08,oak)
