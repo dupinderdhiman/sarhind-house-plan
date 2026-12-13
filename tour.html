@@ -55,9 +55,10 @@
 <div class="sunrow"><a href="view.html">← Plan</a><small>SIRHIND · IST</small></div>
 <h2>Sunlight simulator</h2>
 <div id="renderModes"><button id="modelMode" aria-pressed="true">3D view</button><button id="stillMode" aria-pressed="false">Photo view</button></div>
-<p id="stillNote" hidden>Fixed foyer photo · approximate light overlay. Readings come from the 3D model.</p>
+<p id="stillNote" hidden>Fixed camera angles · approximate light overlay. Readings come from the 3D model.</p>
 <label>Season<select id="season"><option value="172">Summer · 21 June</option><option value="355">Winter · 21 December</option></select></label>
-<label>Viewpoint<select id="angle"><option>Front foyer</option><option>Foyer · living</option><option>Foyer · dining</option><option>Foyer · stairs</option><option>Living</option><option>Dining</option><option>Stairs</option><option>Landing</option><option>Sofa view</option><option>West</option><option>South</option></select></label>
+<label hidden>Photo viewpoint<select id="photoAngle"><option value="foyer">Front foyer</option><option value="dining">Living → dining</option><option value="stairs">Living → stairs</option></select></label>
+<label>Viewpoint<select id="angle"><option>Front foyer</option><option>Living → dining</option><option>Living → stairs</option><option>Foyer · living</option><option>Foyer · dining</option><option>Foyer · stairs</option><option>Living</option><option>Dining</option><option>Stairs</option><option>Landing</option><option>Sofa view</option><option>West</option><option>South</option></select></label>
 <label>Admit direct sun through<select id="source"><option value="all">All windows</option><option value="lower">Living · 10′ × 8′ west</option><option value="upper">Living · 10′ × 5′ upper west</option><option value="stairs">Stairs · west and south</option><option value="stairW">Stairs · 6′ × 9′ west</option><option value="stairS">Stairs · 7′ × 9′ south</option><option value="other">Other glazing only</option></select></label>
 <div class="sunrow"><label for="transmit">Glass solar transmission</label><b id="glassValue"></b></div>
 <input id="transmit" type="range" min="0" max="100" step="5" value="60">
@@ -74,4 +75,4 @@
 <p>The default 60% transmission is an assumption. The image uses ambient fill for visibility. Results exclude diffuse light, reflections, weather, neighboring buildings and boundary walls. These estimates describe direct solar energy, not room illuminance or temperature. Verify orientation and glazing before making design decisions.</p></dialog>
 <script>document.getElementById('samples').innerHTML=['Living floor','Dining floor','Dining table','Stair landing'].map((s,i)=>'<tr><td>'+s+'<progress id="bar'+i+'" max="1"></progress></td><td id="area'+i+'"></td><td id="mean'+i+'"></td></tr>').join('')</script>
 <script src="three.min.js"></script><script src="tour.js?v=grey1"></script>
-<script src="sunlight.js?v=photo1"></script>
+<script src="sunlight.js?v=photo2"></script>

@@ -33,7 +33,13 @@ if(typeof document!=='undefined' && new URLSearchParams(location.search).has('su
  let photoMode=false
  const still=document.createElement('img')
  still.id='sunStill';still.alt='Front foyer looking toward the living and dining rooms';still.hidden=true
- canvas.before(still)
+ views['Living → dining']=[11,38,5.25,24,42,3.75]
+ views['Living → stairs']=[10,43.5,5.25,8.5,56,6.4]
+ const selector=$('photoAngle')
+ const images={foyer:'studies/foyer-sun.jpg',dining:'studies/dining-sun.jpg',stairs:'studies/stairs-sun.jpg'}
+ selector.onchange=camera
+ still.onload=()=>{if(photoMode)still.hidden=false}
+ still.onerror=()=>switchMode(false)
  const dark=new T.Color(0)
  const mask=new T.MeshLambertMaterial({color:0xffffff})
  const original=new Map()
@@ -42,7 +48,9 @@ if(typeof document!=='undefined' && new URLSearchParams(location.search).has('su
   photoMode=on
   keys.clear();drag=null
   if(on){
-   still.src='studies/foyer-sun.jpg'
+   const match=Array.from(selector.options).find(o=>o.text===$('angle').value)
+   if(match)selector.value=match.value
+   canvas.before(still)
    for(const m of S.children)if(m.isMesh&&!windows.some(o=>o.m===m)){
     original.set(m,m.material)
     m.material=mask
@@ -50,9 +58,13 @@ if(typeof document!=='undefined' && new URLSearchParams(location.search).has('su
   }else{
    for(const [m,material] of original)m.material=material
    original.clear()
+   still.remove()
+   const url=new URL(location.href)
+   url.searchParams.delete('photo')
+   if(location.protocol!=='file:')history.replaceState(null,'',url)
   }
   document.body.classList.toggle('still',on)
-  still.hidden=$('stillNote').hidden=!on
+  selector.parentElement.hidden=$('stillNote').hidden=!on
   $('angle').parentElement.hidden=on
   $('stillMode').setAttribute('aria-pressed',on)
   $('modelMode').setAttribute('aria-pressed',!on)
@@ -62,9 +74,19 @@ if(typeof document!=='undefined' && new URLSearchParams(location.search).has('su
  $('modelMode').onclick=()=>switchMode(false)
  function camera(){
   if(photoMode){
-   go('Front foyer')
+   const name=selector.selectedOptions[0].text
+   $('angle').value=name
+   go(name)
+   if(still.getAttribute('src')!==images[selector.value]){
+    still.hidden=true
+    still.alt=name
+    still.src=images[selector.value]
+   }
+   const url=new URL(location.href)
+   url.searchParams.set('photo',selector.value)
+   if(location.protocol!=='file:')history.replaceState(null,'',url)
    const w=Math.min(canvas.parentElement.clientWidth,canvas.parentElement.clientHeight*1.5)
-   C.aspect=1.5;C.fov=80;C.updateProjectionMatrix()
+   C.aspect=1.5;C.fov=selector.value==='foyer'?80:75;C.updateProjectionMatrix()
    R.setSize(w,w/1.5)
    still.style.width=w+'px';still.style.height=w/1.5+'px'
    return
@@ -199,6 +221,10 @@ if(typeof document!=='undefined' && new URLSearchParams(location.search).has('su
  $('details').onclick=()=>{pause();$('method').showModal()}
  addEventListener('keydown',e=>{if(photoMode||e.target.matches('input,select')||$('method').open)e.stopImmediatePropagation()},true)
  dates()
- if(new URLSearchParams(location.search).has('photo'))switchMode(true)
+ const requested=new URLSearchParams(location.search).get('photo')
+ if(requested!==null){
+  if(Object.hasOwn(images,requested))$('angle').value=Array.from(selector.options).find(o=>o.value===requested).text
+  switchMode(true)
+ }
  document.title='Sunlight simulator · Sirhind'
 }
