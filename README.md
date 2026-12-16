@@ -1,5 +1,9 @@
 # House design
 
+[Original A](view.html) · [A2.0](view.html?plan=a2) · [B](view.html?plan=vastu) · [C](view.html?plan=courtyard) · [D](view.html?plan=west)
+
+A2.0 has wider bedrooms, separate rear doors and a yard WC. [North elevation for A2.0](north-a2.html). Photo tours cover A and C. The sunlight study and 3D model use A.
+
 Open [the viewer](view.html) for the scaled ground floor, four elevations and 3D tour. [Photo walkthrough](view.html#photos) includes 30 concept views. Select a frame or use the arrow keys.
 
 [Explore the west windows from the dining area](https://dupinderdhiman.github.io/sarhind-house-plan/tour.html?sun&photo=living). Choose summer or winter and drag the time slider to compare the four photo angles. Light overlays are approximate.
