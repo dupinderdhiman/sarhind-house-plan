@@ -1,8 +1,12 @@
 # House design
 
+[A2.1 floor plan](view.html#a21) · [30-view walkthrough](walk-a21.html) · [Sunlight simulator](sun-a21.html) · [Bird’s-eye view](bird-a21.html) · [Architect PDF](Sirhind-A2.1.pdf)
+
+A2.1 includes the powder room under the upper flight. Use the measured model button on 13 walkthrough angles to compare the rendered photos with the geometry. The public simulator uses rounded coordinates for Sirhind.
+
 [Original A](view.html) · [A2.0](view.html?plan=a2) · [B](view.html?plan=vastu) · [C](view.html?plan=courtyard) · [D](view.html?plan=west)
 
-A2.0 has wider bedrooms, separate rear doors and a yard WC. [North elevation for A2.0](north-a2.html). Photo tours cover A and C. The sunlight study and 3D model use A.
+A2.0 has wider bedrooms, separate rear doors and a yard WC. [North elevation for A2.0](north-a2.html). The original photo tours cover A and C. The original sunlight study and 3D model use A.
 
 Open [the viewer](view.html) for the scaled ground floor, four elevations and 3D tour. [Photo walkthrough](view.html#photos) includes 30 concept views. Select a frame or use the arrow keys.
 

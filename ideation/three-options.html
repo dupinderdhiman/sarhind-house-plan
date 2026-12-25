@@ -1,0 +1,209 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stair study · A2.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ee;color:#203f3b;font:15px system-ui}main{max-width:1340px;margin:auto;padding:22px}header,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header{justify-content:space-between}a{color:#17685d}small{font-size:11px;letter-spacing:1.6px;font-weight:750}h1,h2{font:normal 32px Georgia;margin:12px 0}button{font:600 13px system-ui;color:inherit;background:white;border:1px solid #cdd6cf;padding:10px 13px;border-radius:9px;cursor:pointer}button[aria-pressed=true]{background:#155d53;color:white}nav{margin:12px 0}nav span{flex:1}article{display:grid;grid-template-columns:1fr 295px;background:#fffefa;border:1px solid #dadfd8;border-radius:16px;overflow:hidden}aside{border-left:1px solid #dedfd8;padding:22px;background:#fcfbf7}h2{font-size:25px}p{line-height:1.5;font-size:14px}svg{width:100%;height:clamp(510px,71vh,860px);display:block;align-self:center}svg text{font-family:system-ui;text-anchor:middle;font-weight:600}dl{font-size:13px;line-height:1.8}dt{float:left;clear:left}dd{text-align:right;font-weight:700;border-bottom:1px solid #ddd;margin:0;padding:3px 0}dt{padding-top:3px}footer{font-size:13px;margin-top:12px;justify-content:space-between}#note{background:#f9ead4;border-radius:9px;padding:12px}#old{margin-left:12px}@media(max-width:800px){article{display:block}aside{border:0;border-top:1px solid #ddd}main{padding:12px}svg{height:105vw}nav span{flex-basis:100%}button{padding:9px}h1{font-size:26px}}
+[hidden]{display:none!important}#shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}#shots button{padding:0;overflow:hidden;text-align:left;background:#fffefa;color:#24443e}#shots button[aria-pressed=true]{outline:3px solid #147669}#shots canvas{display:block;width:100%;aspect-ratio:1/1.12}#shots strong,#shots span{display:block;margin:11px 14px}#shots strong{font:22px Georgia}#shots span{font:14px system-ui;min-height:42px}#shots.focus{display:block;text-align:center}#shots.focus button{max-width:min(100%,640px)}#shots.focus button[aria-pressed=false]{display:none}.bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px}.bar label{margin-left:auto}input{accent-color:#17685d;vertical-align:middle}#verdict{padding:13px;background:#dcece3;border-radius:10px}#compare{padding-top:5px}@media(max-width:750px){#shots{grid-template-columns:1fr}.bar label{margin:0}}
+</style>
+<main><header><small>A2.0　 /　 IDEATION　 02</small><a href="../view.html?plan=a2">Unchanged A2.0 ↗</a></header>
+<h1>Where the stairs meet the living room</h1>
+<nav><button id="three">Reference U · 3 flights</button><button id="two">Compact U · 2 flights</button><button id="ell">L · 2 flights</button><span></span><button id="entry">Main door</button><button id="iso">3D cutaway</button><button id="ground">Ground floor</button><button id="upper">First floor</button></nav>
+<div id="compare"><div id="shots"></div><div class="bar"><b>Same doorway · 5′3″ eye height</b><label>Look left <input type="range" id="yaw" min="0" max="48" value="18"></label><button id="reset">Reset</button></div><p id="verdict"></p><p>Measured perspective study with illustrative finishes. The camera stands just inside the door. All three views use the same lens, oak treads, slim rails and open living-room divider. Select any image to enlarge it.</p></div>
+<article><svg id="plan" role="img" aria-label="Stairs, foyer and double-height living room"></svg><aside><small id="state"></small><h2 id="title"></h2><p id="summary"></p><dl id="spec"></dl><p id="note"></p><p>Assumes an 11′ clear ceiling plus 8″ for slab and finishes. Allow for rails, structure and headroom before fixing dimensions.</p></aside></article>
+<footer><a href="powder.html">← Idea 01 · Original powder room comparison</a><span>Concept study only · Kitchen to the east · Front door to the south</span></footer></main>
+<script>
+const $=id=>document.getElementById(id),H=140/12,R=H/23,T=10/12,ink='#24443e',jade='#086957',amber='#99511e',sky='#d7ebef'
+let ref=true,ell=false,mode='entry',focus=false
+function render(){
+$('compare').hidden=mode!=='entry'
+document.querySelector('article').hidden=mode==='entry'
+for(const [id,on] of [['ell',ell],['three',ref&&!ell],['two',!ref],['entry',mode==='entry'],['iso',mode==='iso'],['ground',mode==='ground'],['upper',mode==='upper']])$(id).setAttribute('aria-pressed',on)
+if(mode==='entry'){compare();return}
+let s='',iso=mode==='iso',up=mode==='upper',end=4+8*T,top=14-10*T,foot=14-11*T
+const flights=ell?[[4+10*T,.5,-1,0,11],[0,4.5,0,1,12]]:ref?[[9,9.5,-1,0,7],[0,9.5,0,-1,7],[4,.5,1,0,9]]:[[4.5,foot,0,1,12],[0,14,0,-1,11]]
+const lands=ell?[[0,.5,4,4,11]]:ref?[[0,9.5,4,4,7],[0,.5,4,4,14]]:[[0,14,8.5,4,12]]
+const bath=ref?[0,14,8,4]:[0,1/3,4,5]
+function P(x,y,z=0){return iso?[x*.81-y*.71+1,(x*.37+y*.44-z)*.91]:[x,y]}
+function poly(points,c,b='#58736a',w=.035){s+='<polygon points="'+points.map(p=>P(...p).join(',')).join(' ')+'" fill="'+c+'" stroke="'+b+'" stroke-width="'+w+'" stroke-linejoin="round"/>'}
+function L(x,y,X,Y,c=ink,w=.06,z=0,Z=z,d=''){s+='<path d="M'+P(x,y,z)+' L'+P(X,Y,Z)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
+function box(x,y,w,h,c,z=0,t=0,b='#637b73'){
+if(iso&&t){poly([[x,y+h,z],[x+w,y+h,z],[x+w,y+h,z-t],[x,y+h,z-t]],'#c3ab88');poly([[x+w,y,z],[x+w,y+h,z],[x+w,y+h,z-t],[x+w,y,z-t]],'#a99478')}
+poly([[x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z]],c,b)}
+function txt(x,y,v,size=.54,c=ink,z=0){let [a,b]=P(x,y,z);s+='<text x="'+a+'" y="'+b+'" font-size="'+size+'" fill="'+c+'" stroke="#fffefa" stroke-width=".095" paint-order="stroke">'+v+'</text>'}
+function rail(x,y,X,Y,z,Z=z){poly([[x,y,z],[X,Y,Z],[X,Y,Z+3],[x,y,z+3]],'#92c6cf42','#588789');L(x,y,X,Y,ink,.092,z+3,Z+3)}
+function route(pts,z=0){for(let i=1;i<pts.length;i++)L(...pts[i-1],...pts[i],jade,.14,z,z,'.35 .17');let [x,y]=pts.at(-1),[a,b]=pts.at(-2),u=Math.sign(x-a),v=Math.sign(y-b);poly([[x,y,z],[x-u*.62-v*.3,y-v*.62+u*.3,z],[x-u*.62+v*.3,y-v*.62-u*.3,z]],jade)}
+let plan=$('plan');plan.setAttribute('viewBox',iso?'-14 -15 38 31':'-3 -14 29 34')
+if(!up){
+box(0,-12,15.5,30,'#f3f0e9')
+box(0,-12,10,12,'#e7eee5')
+box(1,-5,8,2.7,'#aec8ba',iso?1.45:0,1.45);box(1,-9,2.4,4,'#aec8ba',iso?1.45:0,1.45);box(4,-8,3.5,1.9,'#dfc59d',1,1)
+if(!iso)txt(5,-10,'Living · open above',.66)
+L(0,0,10,0,jade,.09,0,0,'.28 .18')
+L(0,18,11.5,18,ink,.28);L(14.5,18,15.5,18,ink,.28);L(15.5,18,15.5,3.5,ink,.3)
+if(!iso){box(16,4,5,14,'#efe5d6');txt(18.5,11,'Kitchen');txt(12.1,12,'7′ foyer');txt(13,19.3,'↑  Main door',.65);txt(17,-11,'N ↑',.65)}
+else {txt(13,19,'Front door',.73);txt(16,10,'Kitchen →',.65)}
+let [x,y,w,h]=bath
+box(x,y,w,h,'#ace1d5')
+if(ref){L(0,13.75,8.5,13.75,ink,.48);L(8.25,14,8.25,15,ink,.48);L(8.25,17.5,8.25,18,ink,.48);L(0,15,0,17,'#51aabc',.22);box(.5,15,2,1.5,'white');box(6,14.12,1.5,1,'white')}
+else{L(0,.16,4.5,.16,ink,.32);L(0,5.5,4.5,5.5,ink,.32);L(4.25,0,4.25,2.6,ink,.45);box(.4,.6,1.6,2,'white')}
+if(iso&&ref){
+box(0,13.5,8.5,.5,ink,2.8,2.8);box(-.4,13.5,.4,4.5,ink,2.8,2.8)
+box(8,14,.5,1,ink,2.8,2.8);box(8,17.5,.5,.5,ink,2.8,2.8)
+box(.5,15,2,1.5,'white',1.25,1.25);box(6,14.12,1.5,1,'white',2.6,2.6)
+}
+txt(x+w/2,y+h*.52,'Powder',.56);txt(x+w/2,y+h*.73,ref?'8′ × 4′':'4′ × 5′',.49)
+if(!iso)route(ell?[[13,17.9],[13,7],[14,7],[14,-3]]:ref?[[13,17.9],[13,11.5],[9.1,11.5]]:[[13,17.9],[13,2],[6.5,2],[6.5,foot]])
+}
+if(up){
+box(0,-12,21,30,'#f1eee6');box(0,-12,10,12,sky)
+if(ell){box(0,.5,4,13.1667,light);box(4,.5,8.3333,4,light)}else box(0,ref?.5:4.83,ref?end:8.5,ref?13:13.17,'#f9f6ef')
+txt(5,-6,'OPEN TO LIVING',.74);txt(5,-4.9,'10′ × 12′ void',.62)
+L(0,0,10,0,jade,.17);L(10,0,10,-12,jade,.17)
+txt(15,-7,'Future floor',.68);txt(15,-5.9,'Overlook ↓')
+}
+function stair(i){
+let [x,y,u,v,n]=flights[i],base=flights.slice(0,i).reduce((r,f)=>r+f[4],0)
+for(let j=0;j<n-1;j++){
+let a=x+j*T*u,b=y+j*T*v
+box(a+Math.min(0,T*u),b+Math.min(0,T*v),u?T:4,v?T:4,up&&i<flights.length-1?'#ebe7df':i%2?'#f1d5ac':'#e8ba80',(base+j+1)*R,R)}
+if(!iso){let a=x+(n-1)*T*u/2+(v?2:0),b=y+(n-1)*T*v/2+(u?2:0)
+txt(a,b+.2,(u<0?'← ':v<0?'↑ ':'')+n+' up'+(u>0?' →':v>0?' ↓':''),.61,amber)}
+}
+function landing(i){let [x,y,w,h,n]=lands[i];box(x,y,w,h,'#f5dfba',n*R,.5);if(!iso)txt(x+w/2,y+h/2+.18,ref&&!ell?(i?'Turn 2':'Turn 1'):'Landing',.51)}
+if(iso){
+box(10,-12,5.5,12,'#f0ece0',H,.5);rail(10,-12,10,0,H)
+if(ell){box(4,4.5,11.5,13.5,"#cce8dd",H,.5);box(0,13.6667,4,4.3333,"#cce8dd",H,.5);box(12.3333,0,3.1667,4.5,"#cce8dd",H,.5);rail(4,4.5,4,13.6667,H);rail(4,4.5,12.3333,4.5,H)}else if(ref){box(end,0,15.5-end,4.5,'#cce8dd',H,.5);box(10,0,end-10,.5,'#f0ece0',H,.5);rail(end,4.5,15.5,4.5,H)}
+else{box(0,0,10,foot,'#cce8dd',H,.5);box(10,0,5.5,foot,'#cce8dd',H,.5);box(0,foot,4,top-foot,'#cce8dd',H,.5);rail(0,0,10,0,H);rail(8.5,foot,15.5,foot,H)}
+}
+if(ell){
+stair(0);landing(0);stair(1)
+if(iso){rail(4,4.5,12.3333,4.5,11*R,0);rail(4,.5,12.3333,.5,11*R,0);rail(4,4.5,4,13.6667,11*R,H)}
+if(!iso&&!up){txt(13.9,1.7,"3′2″",.53,amber);L(12.35,2,15.45,2,amber)}
+}else if(ref){
+landing(1);stair(2);stair(1);landing(0);stair(0)
+if(iso){rail(4,.5,end,.5,14*R,H);rail(4,4.5,end,4.5,14*R,H);rail(4,9.5,4,4.5,7*R,14*R);rail(9,9.5,4,9.5,0,7*R);txt(6.5,11.5,'1',.77,amber,2);txt(2,7,'2',.77,amber,5.5);txt(7,2.5,'3',.77,amber,9.4)}
+}else{stair(1);stair(0);landing(0);if(iso){rail(4,14,4,top,12*R,H);rail(8.5,foot,8.5,14,0,12*R)}}
+if(up||iso){
+let a=ell?0:ref?end:0,b=ell?13.6667:ref?.5:top-4
+if(up){box(a,b,4,4,'#c1e6d9');txt(a+2,b+3.35,'Arrival',.5);txt(15,15,'Above foyer',.66)}
+route(ell?[[2,13.67],[2,15.5],[14,15.5],[14,-3]]:ref?[[end,2.5],[13,2.5],[13,-3]]:[[2,top],[2,2],[13,2],[13,-3]],H+.1)
+if(iso){txt(13,-7,'First floor',.77,green(),H);txt(4,-7,'Double height',.82,ink,8);txt(a+2,b+1,'Arrival',.65,jade,H+1.8)}
+else txt(15.6,6.1,ref?'4′ × 4′ landing':'4′ gallery',.56,jade)
+}
+function green(){return jade}
+if(!iso&&!up){txt(16.7,-2,'To dining →',.58);txt(6,-.65,'10′ × 12′ void above',.51,jade);txt(18,1.8,'West is left',.51)}
+plan.innerHTML=s
+for(let [id,on] of [['three',ref&&!ell],['two',!ref],['iso',iso],['upper',up],['ground',mode==='ground']])$(id).setAttribute('aria-pressed',on)
+$('state').textContent=(ell?'L STAIR':ref?'REFERENCE U':'COMPACT U')+'　 /　 '+(up?'FIRST FLOOR':iso?'CUTAWAY':'GROUND FLOOR')
+$('title').textContent=ell?'Turn above the foyer':ref?'Arrive beside the void':'Arrive above the WC'
+$('summary').textContent=ell?'Walk ahead to the far side of the foyer. Climb west, turn left and climb south to the landing above the front WC. The return route upstairs runs beside the stair.':ref?'From the foyer, climb west, turn north, then turn east. Step onto a 4′ square landing and turn left to overlook the living room.':'Climb south, turn 180° and return north. A gallery above the WC connects the top step to the future rooms.'
+$('spec').innerHTML=[['Risers',ell?'11 + 12':ref?'7 + 7 + 9':'12 + 11'],['Rise / tread','6.09″ / 10″'],['Clear flight target','4′'],['Mid-landings',ell?'One 4′ square':ref?'Two 4′ squares':'8′6″ × 4′'],['Stair envelope',ell?'12′4″ × 13′2″':ref?'10′8″ × 13′':'8′6″ × 13′2″'],['Living void','10′ × 12′']].map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')
+$('note').textContent=ell?'Only 3′2″ remains at the foot of the stair before the kitchen corner, short of our 4′ target. The front WC also displaces the south stair window.':ref?'The front WC replaces the tall south stair window. Keep west daylight and consider high glazing above the WC. The upper flight needs a guard along the living void.':'Retains both stair windows. The smaller powder room has no spare depth with two 4″ finished partitions.'
+}
+const choices=['three','two','ell'],names=['Three-flight U','Compact U','L-shaped'],captions=['The first step projects 6″ beyond the WC. The stair frames the left side of the entry.','The stairs run parallel to the foyer. The WC sits farther back, beside the living room.','Open near the front door. The lower flight crosses the view as you approach the living room.']
+let active=0
+$('shots').innerHTML=choices.map((id,i)=>'<button id="shot'+i+'"><strong>'+names[i]+'</strong><canvas aria-label="Doorway perspective of '+names[i]+'"></canvas><span>'+captions[i]+'</span></button>').join('')
+function drawDoor(canvas,i){
+const W=focus?1150:800,h=Math.round(W*1.12),k=W*.51,angle=+$('yaw').value*Math.PI/180,C=Math.cos(angle),S=Math.sin(angle)
+canvas.width=W;canvas.height=h
+let ctx=canvas.getContext('2d'),img=ctx.createImageData(W,h),px=img.data,zbuf=new Float32Array(W*h)
+px.fill(255)
+function view(x,y,z){x-=13;y=17.9-y;return [x*C+y*S,5.25-z,y*C-x*S]}
+function face(points,color,shade=1){
+ let pts=points.map(v=>view(...v)),out=[]
+ for(let j=0;j<pts.length;j++){
+ let a=pts[j],b=pts[(j+1)%pts.length]
+ if(a[2]>.12)out.push(a)
+ if((a[2]>.12)!=(b[2]>.12))out.push(a.map((v,l)=>v+(b[l]-v)*(.12-a[2])/(b[2]-a[2])))
+ }
+ if(out.length<3)return
+ out=out.map(([x,y,d])=>[W/2+k*x/d,h*.49+k*y/d,1/d])
+ let red=(color>>16)*shade,g=((color>>8)&255)*shade,bl=(color&255)*shade
+ for(let j=2;j<out.length;j++){
+ let [a,b,c]=[out[0],out[j-1],out[j]],den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1])
+ if(Math.abs(den)<.00001)continue
+ let x0=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0]))),x1=Math.min(W-1,Math.ceil(Math.max(a[0],b[0],c[0]))),y0=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1]))),y1=Math.min(h-1,Math.ceil(Math.max(a[1],b[1],c[1])))
+ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+ let u=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(y-c[1]))/den,v=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(y-c[1]))/den,w=1-u-v
+ if(u<-.00001||v<-.00001||w<-.00001)continue
+ let inv=a[2]*u+b[2]*v+c[2]*w,p=y*W+x
+ if(inv<zbuf[p])continue
+ zbuf[p]=inv
+ let light=.965+.05*y/h+.015*x/W
+ px[p*4]=red*light;px[p*4+1]=g*light;px[p*4+2]=bl*light
+ }
+ }
+}
+function B(x,y,z,w,d,t,col){
+ let X=x+w,Y=y+d,Z=z+t
+ face([[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]],col,.94)
+ if(x<13)face([[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]],col,.82)
+ if(X>13)face([[x,y,z],[x,Y,z],[x,Y,Z],[x,y,Z]],col,.87)
+ let q=z>5.25?z:Z
+ face([[x,y,q],[X,y,q],[X,Y,q],[x,Y,q]],col,z>5.25?.76:1.03)
+}
+const plaster=0xfff7e9,wood=0xc38c59,metal=0x33413e
+B(-1,-17,-.25,32,36,.25,0xe4dac9)
+for(let x=0;x<30;x+=3)for(let y=-15;y<18;y+=3) B(x,y,0,2.985,2.985,.012,(x+y)%2?0xf1e8db:0xeee5d7)
+B(-.5,-15,0,.5,33,24,plaster);B(0,-15,0,28,.5,24,plaster)
+B(15.5,3.5,0,.5,15,11,plaster);B(15.43,3.5,0,.07,15,.32,0xbba991)
+B(10,-15,11,20,34,.67,plaster);B(0,-15,23,15,34,1,plaster);B(0,-15,23,15,15,1,plaster)
+function windowWall(y,z,d,t){
+B(0,y,z,.07,d,t,metal);B(.07,y+.13,z+.15,.04,d-.26,t-.3,0xe0f4f9)
+B(.115,y+.13,z+.15,.02,d-.26,t*.34,0xacc4a1)
+for(let j=1;j<4;j++)B(.14,y+j*d/4,z,.06,.08,t,metal)
+B(.14,y,z+t*.74,.05,d,.09,metal)
+}
+windowWall(-11,2,10,8);windowWall(-11,16,10,5);windowWall(8.9,9.5,6,9)
+B(1,-11,.02,11,10,.04,0xd8c7aa)
+B(1.5,-5,.08,10,3,1.25,0x969c97)
+for(let x=1.5;x<11;x+=2.5){B(x,-4,1.32,2.46,2,1.42,0xb5b8ae);B(x,-5,1.34,2.46,1,.34,0xced0c7)}
+B(3,-14.4,.1,9,.9,1.6,wood);B(4.3,-14.35,2.3,6.4,.13,3.7,0x202c2d)
+B(14,-14.45,0,3,.15,7.5,wood);B(16.55,-14.25,3,.09,.1,1,metal)
+B(17,-14.5,0,7,.5,11,plaster)
+B(18,-6,2.6,6,3,.28,wood)
+for(let x of [18,20,22])B(x,-2.5,0,1.65,.22,3.4,0x998374)
+function rail(x,y,X,Y,z,Z){
+ let n=Math.ceil(Math.hypot(x-X,y-Y)/.44)
+ for(let j=0;j<=n;j++)B(x+(X-x)*j/n,y+(Y-y)*j/n,z+(Z-z)*j/n,.055,.055,3,metal)
+ for(let j=0;j<n*4;j++)B(x+(X-x)*j/n/4,y+(Y-y)*j/n/4,z+(Z-z)*j/n/4+3,.13,.13,.12,wood)
+}
+rail(10,-13,10,0,H,H)
+function wc(x,y,w,d,door){
+ B(x,y,0,w,d,11,plaster);B(x+w,y,0,.04,d,.28,0xb3a593)
+ B(x+w+.06,door,0,.05,2.45,7.6,metal);B(x+w+.12,door+.07,0,.04,2.31,7.51,wood)
+ B(x+w+.18,door+.33,3,.08,.4,.12,metal)
+}
+if(i===1){wc(0,0,4.5,5.66,2.62);B(0,0,11,10,4.83,.67,plaster);rail(0,0,10,0,H,H);B(8.5,9.5,0,.83,4,3,wood)}
+else wc(0,13.5,8.5,4.5,15)
+function flight(x,y,u,v,n,start){
+ for(let j=0;j<n-1;j++){
+ let a=x+u*T*j+Math.min(0,u*T),b=y+v*T*j+Math.min(0,v*T),z=(start+j+1)*R,w=u?T:4,d=v?T:4
+ B(a,b,z-R-.12,w,d,R+.06,0xd3ae88);B(a-.025,b-.025,z-.09,w+.05,d+.05,.09,wood)
+ }
+}
+function land(x,y,w,d,n){B(x,y,n*R-.54,w,d,.54,wood)}
+if(i===0){
+ flight(9,9.5,-1,0,7,0);land(0,9.5,4,4,7);flight(0,9.5,0,-1,7,7);land(0,.5,4,4,14);flight(4,.5,1,0,9,14)
+ rail(9,9.5,4,9.5,R,7*R);rail(4,9.5,4,4.5,7*R,14*R);rail(4,4.5,10.67,4.5,14*R,H)
+ B(10,0,11,5.5,4.5,.67,plaster)
+}else if(i===1){
+ flight(4.5,14-11*T,0,1,12,0);land(0,14,8.5,4,12);flight(0,14,0,-1,11,12)
+ rail(8.5,14-11*T,8.5,14,R,12*R);rail(4,14,4,14-10*T,12*R,H);rail(8.5,14,8.5,18,12*R,12*R);B(0,14,0,8.5,4,12*R-.5,plaster)
+}else{
+ flight(4+10*T,.5,-1,0,11,0);land(0,.5,4,4,11);flight(0,4.5,0,1,12,11)
+ rail(4+10*T,4.5,4,4.5,R,11*R);rail(4,4.5,4,13.667,11*R,H);B(4,4.5,11,6,13.5,.67,plaster)
+}
+ctx.putImageData(img,0,0)
+}
+function compare(){
+ $('shots').classList.toggle('focus',focus)
+ choices.forEach((id,i)=>{let b=$('shot'+i);b.setAttribute('aria-pressed',i===active);if(!focus||active===i)drawDoor(b.querySelector('canvas'),i)})
+ $('verdict').textContent='The compact U keeps the clearest straight path. The three-flight U gives you a larger WC. The L leaves open floor near the entrance but only 3′2″ at the kitchen corner.'
+}
+function select(i){active=i;ell=i===2;ref=i!==1;render()}
+choices.forEach((id,i)=>{$(id).onclick=()=>select(i);$('shot'+i).onclick=()=>{focus=!focus;select(i)}})
+for(let id of ['entry','iso','ground','upper'])$(id).onclick=()=>{mode=id;focus=false;render()}
+$('yaw').oninput=()=>requestAnimationFrame(compare)
+$('reset').onclick=()=>{$('yaw').value=18;focus=false;compare()}
+render()
+
+</script></html>

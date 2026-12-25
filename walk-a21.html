@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A2.1 • Walkthrough</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#203d38;font:15px system-ui}body{display:flex;flex-direction:column;height:100dvh}header,footer{display:flex;align-items:center;gap:10px;padding:12px 2%;flex-wrap:wrap}header{background:#153f39;color:white}button,select{border:1px solid #b6c7bd;border-radius:7px;padding:9px 12px;background:white;color:#183e34;font:inherit;cursor:pointer}select{max-width:45vw}button:hover{background:#d9ece1}#back{margin-left:auto}main{min-height:310px;display:flex;align-items:center;justify-content:center;gap:2%;padding:10px 2%;flex:1;container-type:size}#photo{width:min(80%,150cqh);aspect-ratio:3/2;background-size:201% 202%;border-radius:6px}aside{position:relative;height:min(99%,42cqw);aspect-ratio:34/81;background:url(plan-reference.png) center/100% 100%}#dot{position:absolute;background:#bb4b1b;width:15px;height:15px;border:2px solid white;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 6px #c0592f44}footer{justify-content:center}footer div{flex:1;text-align:center}small{display:block;margin-top:4px;color:#52665e}#next{background:#14574e;color:white}p{margin:0 2% 10px;text-align:center;font-size:12px}iframe{border:none;width:100%;flex:1;min-height:400px}[hidden]{display:none!important}
+@media(max-width:680px){main{flex-direction:column;gap:12px;min-height:490px}#photo{width:100%}aside{height:min(37vh,260px)}header,footer{gap:5px}button,select{font-size:13px;padding:7px}footer div{order:-1;flex-basis:100%}}
+</style>
+<header><strong>A2.1</strong><select id="pick" aria-label="Viewpoint"></select><button id="compare">Measured model</button><button onclick="show(28)">Powder room</button><button id="sunLink" onclick="reference('sun-a21.html?camera='+(angles[i]||'living'))">Sun</button><button id="bird">Bird’s-eye</button><button id="section">Stair section</button><button id="plan">Scale plan</button><button id="back">Close ×</button></header>
+<main><div id="photo" role="img"></div><aside aria-label="Approximate camera location on the ground floor"><img src="wc21-overhead.png" alt="" style="position:absolute;left:13.235%;top:51.54%;width:11.765%;height:8.642%"><i id="dot"></i></aside></main>
+<iframe hidden title="A2.1 reference"></iframe>
+<footer><button id="prev">← Previous</button><div><b id="caption"></b><small id="size"></small></div><button id="next">Next →</button></footer>
+<p>Concept views · The dot shows approximate position. Check the plan and stair section for exact stair counts, windows and clearances.</p>
+<script>
+const views=[
+['Front approach',18,78],['Front porch',18,65],['Entry to dining',18.5,60.5],['Foyer to front door',18.5,47],
+['Living from dining',11.8,46.9],['Sofa to TV',6,57],['West living window',14,57],['Living to dining',11.5,58],
+['Hall to stair windows',22,45.7],['Dining to stairs',16.8,44.8],['First flight',17,32.6],['Turn to upper flight',5.6,32.4],
+['Dining to kitchen',15,43],['Kitchen to south window',26,49],['Kitchen to dining',27.65,49.2],['Mandir',24,33],
+['Bedroom 1',16,23],['Bedroom 1 to dressing',13,25],['Dressing nook',14,17],['Attached bath',10,16],
+['Bedroom 2',19,18],['Bedroom 2 to rear exit',22,22],['Shared WC',29,10],['Bedroom foyer',20,29],
+['Rear yard to bedroom',19,4],['West sidewalk',1.5,10],['Laundry and WC',20,6],['Laundry',26,4],['Powder room · under upper stair',7.5,45.5],['First-floor landing looking down',6.5,45.5]]
+const sizes=['32′ × 79′ plot · 20′ × 3′ porch · 5′ foyer','Living 12′ × 14′9″ · 11′ ceiling','4′ flights · 11 west + 12 south · 13′9″ double-height opening','Kitchen 10′ × 14′ · 5′ entry and south window','Bedroom 1 · 13′9″ × 12′ sleeping zone','Bedroom 2 · 13′9″ × 12′ sleeping zone','Rear yard · 11′ deep']
+const $=id=>document.getElementById(id), frame=document.querySelector('iframe')
+const angles={2:'foyer',3:'entry',4:'lounge',5:'screen',6:'west',7:'living',8:'hall',9:'dining',10:'start',11:'turn',13:'cook',14:'kitchen',29:'arrival'}
+const sheets=[4,5,6,3,10,11,29,13]
+const order=views.map((_,k)=>k)
+order.splice(12,0,order.pop())
+let measured=false,i=0
+$('compare').onclick=()=>{measured=!measured;show(i)}
+order.forEach((j,k)=>$('pick').add(new Option((k+1)+' · '+views[j][0],j)))
+function show(j){
+i=(j+views.length)%views.length
+frame.hidden=true
+document.querySelector('main').hidden=false
+$('pick').value=i
+const [name,x,y]=views[i]
+$('caption').textContent=(order.indexOf(i)+1)+' / 30  ·  '+name
+$('size').textContent=({29:'Upper floor +11′8″ · 4′ × 4′1″ arrival',15:'Mandir 6′ × 5′',19:'Bath 8′ × 4′6″',22:'Shared WC 6′ × 5′',23:'Foyer 6′3″ × 6′6″',24:'Paved rear yard · 2 steps down · No porch',25:'3′ passage · 2 steps down to yard',27:'Laundry 4′ × 5′',28:'3′6″ × 6′ · 2′6″ pocket door'})[i]||sizes[Math.floor(i/4)]
+const scenes={2:'foyer',7:'living',8:'hall',9:'dining',14:'kitchen',28:'wc'}
+const individual=scenes[i]
+$('photo').style.backgroundImage=individual?'url('+(i===28?'wc21-inside.png':'ideation/'+individual+'-photo21.png')+')':'url('+([1,3,5,13,15,16,17,20,23].includes(i)?'a21-views-':'review-')+Math.floor(i/4)+'.png)'
+$('photo').style.backgroundSize=individual?'100% 100%':'201% 202%'
+$('photo').style.backgroundPosition=individual?'center':(i%2?'99%':'1%')+' '+(i%4>1?'99%':'1%')
+const a=angles[i],pos=sheets.indexOf(i),style=$('photo').style
+$('sunLink').textContent=a?'Sun · this view':'Sun · living room'
+$('compare').hidden=!a
+$('compare').textContent=measured?'Photo':'Measured model'
+if(a&&measured){style.background='url(ideation/'+a+'-model.png) center/100% 100% no-repeat'}
+else if(pos>=0){style.background='url(camera21-'+(pos<4?1:2)+'.png) '+(pos%2?'99.8%':'0.2%')+' '+(pos%4>=2?'99.8%':'0.2%')+' / 200.5% 200.5% no-repeat'}
+$('photo').setAttribute('aria-label',name)
+$('dot').style.left=(x+1)/34*100+'%'
+$('dot').style.top=(y+1)/81*100+'%'
+}
+$('pick').onchange=e=>show(+e.target.value)
+$('prev').onclick=()=>show(order[(order.indexOf(i)+29)%30])
+$('next').onclick=()=>show(order[(order.indexOf(i)+1)%30])
+function reference(file){if(!frame.hidden&&frame.getAttribute('src')===file)return show(i);frame.src=file;frame.hidden=false;document.querySelector('main').hidden=true}
+$('bird').onclick=()=>reference('bird-a21.html')
+$('section').onclick=()=>reference('section-a21.html')
+$('plan').onclick=()=>reference('scale-a21.html')
+$('back').onclick=()=>{if(!frame.hidden)show(i);else if(window.parent!==window)parent.postMessage('closeA21','*');else location.href='view.html#a21'}
+onkeydown=e=>{if(e.key==='Escape')$('back').click();if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')show(order[(order.indexOf(i)+1)%30]);if(e.key==='ArrowLeft')show(order[(order.indexOf(i)+29)%30])}
+show(Math.max(0,Object.values(angles).includes(location.hash.slice(1))?Number(Object.keys(angles).find(k=>angles[k]===location.hash.slice(1))):0))
+</script></html>

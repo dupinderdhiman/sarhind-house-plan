@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stair study · A2.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ee;color:#203f3b;font:15px system-ui}main{max-width:1340px;margin:auto;padding:22px}header,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header{justify-content:space-between}a{color:#17685d}small{font-size:11px;letter-spacing:1.6px;font-weight:750}h1,h2{font:normal 32px Georgia;margin:12px 0}button{font:600 13px system-ui;color:inherit;background:white;border:1px solid #cdd6cf;padding:10px 13px;border-radius:9px;cursor:pointer}button[aria-pressed=true]{background:#155d53;color:white}nav{margin:12px 0}nav span{flex:1}article{display:grid;grid-template-columns:1fr 295px;background:#fffefa;border:1px solid #dadfd8;border-radius:16px;overflow:hidden}aside{border-left:1px solid #dedfd8;padding:22px;background:#fcfbf7}h2{font-size:25px}p{line-height:1.5;font-size:14px}svg{width:100%;height:clamp(510px,71vh,860px);display:block;align-self:center}svg text{font-family:system-ui;text-anchor:middle;font-weight:600}dl{font-size:13px;line-height:1.8}dt{float:left;clear:left}dd{text-align:right;font-weight:700;border-bottom:1px solid #ddd;margin:0;padding:3px 0}dt{padding-top:3px}footer{font-size:13px;margin-top:12px;justify-content:space-between}#note{background:#f9ead4;border-radius:9px;padding:12px}#old{margin-left:12px}@media(max-width:800px){article{display:block}aside{border:0;border-top:1px solid #ddd}main{padding:12px}svg{height:105vw}nav span{flex-basis:100%}button{padding:9px}h1{font-size:26px}}
+</style>
+<main><header><small>A2.0　 /　 IDEATION　 02</small><a href="../view.html?plan=a2">Unchanged A2.0 ↗</a></header>
+<h1>Where the stairs meet the living room</h1>
+<nav><button id="three">Reference U · 3 flights</button><button id="two">Compact U · 2 flights</button><span></span><button id="iso">3D cutaway</button><button id="ground">Ground floor</button><button id="upper">First floor</button></nav>
+<article><svg id="plan" role="img" aria-label="Stairs, foyer and double-height living room"></svg><aside><small id="state"></small><h2 id="title"></h2><p id="summary"></p><dl id="spec"></dl><p id="note"></p><p>Assumes an 11′ clear ceiling plus 8″ for slab and finishes. Allow for rails, structure and headroom before fixing dimensions.</p></aside></article>
+<footer><a href="powder.html">← Idea 01 · Original powder room comparison</a><span>Concept study only · Kitchen to the east · Front door to the south</span></footer></main>
+<script>
+const $=id=>document.getElementById(id),H=140/12,R=H/23,T=10/12,ink='#24443e',jade='#086957',amber='#99511e',sky='#d7ebef'
+let ref=true,mode='iso'
+function render(){
+let s='',iso=mode==='iso',up=mode==='upper',end=4+8*T,top=14-10*T,foot=14-11*T
+const flights=ref?[[9,9.5,-1,0,7],[0,9.5,0,-1,7],[4,.5,1,0,9]]:[[4.5,foot,0,1,12],[0,14,0,-1,11]]
+const lands=ref?[[0,9.5,4,4,7],[0,.5,4,4,14]]:[[0,14,8.5,4,12]]
+const bath=ref?[0,14,8,4]:[0,1/3,4,5]
+function P(x,y,z=0){return iso?[x*.81-y*.71+1,(x*.37+y*.44-z)*.91]:[x,y]}
+function poly(points,c,b='#58736a',w=.035){s+='<polygon points="'+points.map(p=>P(...p).join(',')).join(' ')+'" fill="'+c+'" stroke="'+b+'" stroke-width="'+w+'" stroke-linejoin="round"/>'}
+function L(x,y,X,Y,c=ink,w=.06,z=0,Z=z,d=''){s+='<path d="M'+P(x,y,z)+' L'+P(X,Y,Z)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
+function box(x,y,w,h,c,z=0,t=0,b='#637b73'){
+if(iso&&t){poly([[x,y+h,z],[x+w,y+h,z],[x+w,y+h,z-t],[x,y+h,z-t]],'#c3ab88');poly([[x+w,y,z],[x+w,y+h,z],[x+w,y+h,z-t],[x+w,y,z-t]],'#a99478')}
+poly([[x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z]],c,b)}
+function txt(x,y,v,size=.54,c=ink,z=0){let [a,b]=P(x,y,z);s+='<text x="'+a+'" y="'+b+'" font-size="'+size+'" fill="'+c+'" stroke="#fffefa" stroke-width=".095" paint-order="stroke">'+v+'</text>'}
+function rail(x,y,X,Y,z,Z=z){poly([[x,y,z],[X,Y,Z],[X,Y,Z+3],[x,y,z+3]],'#92c6cf42','#588789');L(x,y,X,Y,ink,.092,z+3,Z+3)}
+function route(pts,z=0){for(let i=1;i<pts.length;i++)L(...pts[i-1],...pts[i],jade,.14,z,z,'.35 .17');let [x,y]=pts.at(-1),[a,b]=pts.at(-2),u=Math.sign(x-a),v=Math.sign(y-b);poly([[x,y,z],[x-u*.62-v*.3,y-v*.62+u*.3,z],[x-u*.62+v*.3,y-v*.62-u*.3,z]],jade)}
+let plan=$('plan');plan.setAttribute('viewBox',iso?'-14 -15 38 31':'-3 -14 29 34')
+if(!up){
+box(0,-12,15.5,30,'#f3f0e9')
+box(0,-12,10,12,'#e7eee5')
+box(1,-5,8,2.7,'#aec8ba',iso?1.45:0,1.45);box(1,-9,2.4,4,'#aec8ba',iso?1.45:0,1.45);box(4,-8,3.5,1.9,'#dfc59d',1,1)
+if(!iso)txt(5,-10,'Living · open above',.66)
+L(0,0,10,0,jade,.09,0,0,'.28 .18')
+L(0,18,11.5,18,ink,.28);L(14.5,18,15.5,18,ink,.28);L(15.5,18,15.5,3.5,ink,.3)
+if(!iso){box(16,4,5,14,'#efe5d6');txt(18.5,11,'Kitchen');txt(12.1,12,'7′ foyer');txt(13,19.3,'↑  Main door',.65);txt(17,-11,'N ↑',.65)}
+else {txt(13,19,'Front door',.73);txt(16,10,'Kitchen →',.65)}
+let [x,y,w,h]=bath
+box(x,y,w,h,'#ace1d5')
+if(ref){L(0,13.75,8.5,13.75,ink,.48);L(8.25,14,8.25,15,ink,.48);L(8.25,17.5,8.25,18,ink,.48);L(0,15,0,17,'#51aabc',.22);box(.5,15,2,1.5,'white');box(6,14.12,1.5,1,'white')}
+else{L(0,.16,4.5,.16,ink,.32);L(0,5.5,4.5,5.5,ink,.32);L(4.25,0,4.25,2.6,ink,.45);box(.4,.6,1.6,2,'white')}
+if(iso&&ref){
+box(0,13.5,8.5,.5,ink,2.8,2.8);box(-.4,13.5,.4,4.5,ink,2.8,2.8)
+box(8,14,.5,1,ink,2.8,2.8);box(8,17.5,.5,.5,ink,2.8,2.8)
+box(.5,15,2,1.5,'white',1.25,1.25);box(6,14.12,1.5,1,'white',2.6,2.6)
+}
+txt(x+w/2,y+h*.52,'Powder',.56);txt(x+w/2,y+h*.73,ref?'8′ × 4′':'4′ × 5′',.49)
+if(!iso)route(ref?[[13,17.9],[13,11.5],[9.1,11.5]]:[[13,17.9],[13,2],[6.5,2],[6.5,foot]])
+}
+if(up){
+box(0,-12,21,30,'#f1eee6');box(0,-12,10,12,sky)
+box(0,ref?.5:4.83,ref?end:8.5,ref?13:13.17,'#f9f6ef')
+txt(5,-6,'OPEN TO LIVING',.74);txt(5,-4.9,'10′ × 12′ void',.62)
+L(0,0,10,0,jade,.17);L(10,0,10,-12,jade,.17)
+txt(15,-7,'Future floor',.68);txt(15,-5.9,'Overlook ↓')
+}
+function stair(i){
+let [x,y,u,v,n]=flights[i],base=flights.slice(0,i).reduce((r,f)=>r+f[4],0)
+for(let j=0;j<n-1;j++){
+let a=x+j*T*u,b=y+j*T*v
+box(a+Math.min(0,T*u),b+Math.min(0,T*v),u?T:4,v?T:4,up&&i<flights.length-1?'#ebe7df':i%2?'#f1d5ac':'#e8ba80',(base+j+1)*R,R)}
+if(!iso){let a=x+(n-1)*T*u/2+(v?2:0),b=y+(n-1)*T*v/2+(u?2:0)
+txt(a,b+.2,(u<0?'← ':v<0?'↑ ':'')+n+' up'+(u>0?' →':v>0?' ↓':''),.61,amber)}
+}
+function landing(i){let [x,y,w,h,n]=lands[i];box(x,y,w,h,'#f5dfba',n*R,.5);if(!iso)txt(x+w/2,y+h/2+.18,ref?(i?'Turn 2':'Turn 1'):'Landing',.51)}
+if(iso){
+box(10,-12,5.5,12,'#f0ece0',H,.5);rail(10,-12,10,0,H)
+if(ref){box(end,0,15.5-end,4.5,'#cce8dd',H,.5);box(10,0,end-10,.5,'#f0ece0',H,.5);rail(end,4.5,15.5,4.5,H)}
+else{box(0,0,10,foot,'#cce8dd',H,.5);box(10,0,5.5,foot,'#cce8dd',H,.5);box(0,foot,4,top-foot,'#cce8dd',H,.5);rail(0,0,10,0,H);rail(8.5,foot,15.5,foot,H)}
+}
+if(ref){
+landing(1);stair(2);stair(1);landing(0);stair(0)
+if(iso){rail(4,.5,end,.5,14*R,H);rail(4,4.5,end,4.5,14*R,H);rail(4,9.5,4,4.5,7*R,14*R);rail(9,9.5,4,9.5,0,7*R);txt(6.5,11.5,'1',.77,amber,2);txt(2,7,'2',.77,amber,5.5);txt(7,2.5,'3',.77,amber,9.4)}
+}else{stair(1);stair(0);landing(0);if(iso){rail(4,14,4,top,12*R,H);rail(8.5,foot,8.5,14,0,12*R)}}
+if(up||iso){
+let a=ref?end:0,b=ref?.5:top-4
+if(up){box(a,b,4,4,'#c1e6d9');txt(a+2,b+3.35,'Arrival',.5);txt(15,15,'Above foyer',.66)}
+route(ref?[[end,2.5],[13,2.5],[13,-3]]:[[2,top],[2,2],[13,2],[13,-3]],H+.1)
+if(iso){txt(13,-7,'First floor',.77,green(),H);txt(4,-7,'Double height',.82,ink,8);txt(a+2,b+1,'Arrival',.65,jade,H+1.8)}
+else txt(15.6,6.1,ref?'4′ × 4′ landing':'4′ gallery',.56,jade)
+}
+function green(){return jade}
+if(!iso&&!up){txt(16.7,-2,'To dining →',.58);txt(6,-.65,'10′ × 12′ void above',.51,jade);txt(18,1.8,'West is left',.51)}
+plan.innerHTML=s
+for(let [id,on] of [['three',ref],['two',!ref],['iso',iso],['upper',up],['ground',mode==='ground']])$(id).setAttribute('aria-pressed',on)
+$('state').textContent=(ref?'REFERENCE U':'COMPACT U')+'　 /　 '+(up?'FIRST FLOOR':iso?'CUTAWAY':'GROUND FLOOR')
+$('title').textContent=ref?'Arrive beside the void':'Arrive above the WC'
+$('summary').textContent=ref?'From the foyer, climb west, turn north, then turn east. Step onto a 4′ square landing and turn left to overlook the living room.':'Climb south, turn 180° and return north. A gallery above the WC connects the top step to the future rooms.'
+$('spec').innerHTML=[['Risers',ref?'7 + 7 + 9':'12 + 11'],['Rise / tread','6.09″ / 10″'],['Clear flight target','4′'],['Mid-landings',ref?'Two 4′ squares':'8′6″ × 4′'],['Stair envelope',ref?'10′8″ × 13′':'8′6″ × 13′2″'],['Living void','10′ × 12′']].map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')
+$('note').textContent=ref?'The front WC replaces the tall south stair window. Keep west daylight and consider high glazing above the WC. The upper flight needs a guard along the living void.':'Retains both stair windows. The smaller powder room has no spare depth with two 4″ finished partitions.'
+}
+for(const id of ['iso','ground','upper','three','two'])$(id).onclick=()=>{if(id==='three'||id==='two')ref=id==='three';else mode=id;render()}
+render()
+</script></html>

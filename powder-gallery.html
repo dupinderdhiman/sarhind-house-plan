@@ -1,0 +1,56 @@
+<style>
+#gallery{background:white;padding:18px;border-radius:14px;border:1px solid #dadcd2;margin-bottom:18px}
+#gallery nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}#gallery button{font-size:14px}
+#gallery figure{margin:0}#gallery img{width:100%;display:block;border-radius:9px}
+#gallery .frame{display:grid;grid-template-columns:3fr 1fr;align-items:start;gap:18px}
+#gallery h3{font:23px Georgia;margin:10px 0}#gallery small{color:#965525}
+#gallery figcaption{display:flex;justify-content:space-between;margin-top:7px;font-size:14px}
+#gallery .key{font-size:13px;color:#49615e}
+#gallery .detail{border-top:1px solid #ddd;margin-top:14px;padding-top:12px}
+@media(max-width:780px){#gallery .frame{display:block}#gallery{padding:10px}#gallery .key svg{max-width:340px;margin:auto}}
+</style>
+<section id="gallery">
+<header><h2>Option A · Eye-level views</h2><a href="#measured">Room section ↓</a></header>
+<nav id="cameras"></nav><nav aria-label="View style"><button id="real21">Photo</button><button id="measured21">Measured model</button></nav>
+<div class="frame"><figure><img id="shot" alt=""><figcaption><span>Eye height 5′3″</span><a id="large" target="_blank" rel="noopener">Open full resolution ↗</a></figcaption></figure>
+<div class="key" aria-live="polite"><small id="direction"></small><h3 id="sceneHeading"></h3><p id="sight"></p>
+<svg viewBox="0 0 300 354" aria-label="Plan of the two flights, with all 23 rises numbered">
+<rect width="300" height="354" fill="#f7f6f0" rx="9"/>
+<g transform="translate(14 14)"><rect width="84" height="84" fill="#ddc59f"/><g text-anchor="middle" font-size="12" fill="#173e39"><text x="42" y="32">11 · Turn</text><text x="42" y="49">4′ × 4′</text><text x="42" y="66">+5′7″</text></g>
+<g id="rises"></g><rect y="276.5" width="84" height="47" fill="#c4ddd6"/><text x="42" y="297" text-anchor="middle" font-size="12">23 · Floor 1</text><text x="42" y="315" text-anchor="middle" font-size="12">+11′8″</text>
+<path d="M194 96H101V188" stroke="#935329" stroke-width="2" fill="none"/><path d="M96 182l5 9 5-9" fill="#935329"/>
+<g fill="#214740" font-size="13"><text x="110" y="122">Start at right, climb</text><text x="110" y="140">west, then turn south</text><text x="110" y="158">at the landing.</text>
+<text x="105" y="217">11 + 12 rises</text><text x="105" y="239">10 + 11 treads</text><text x="105" y="261">10″ tread depth</text><text x="105" y="283">4′ flight width</text><text x="105" y="305">6.09″ rise</text></g></g></svg>
+<p>Each landing completes a rise. The diagram numbers the walking surfaces and crops the upper arrival.</p></div></div>
+<p class="detail">Photos are visual concepts. Switch to the measured model to verify individual treads, openings and sightlines. The 11′8″ floor rise assumes an 11′ ceiling plus 8″ for slab and finishes. The stair underside, railings, ceiling details, lights and finishes are illustrative.</p>
+</section>
+<script>
+{
+const get=id=>document.getElementById(id)
+const cams=[
+['living','Living room','Looking north','The short end of the WC enclosure faces the sofa. Its door is on the side facing the dining area.'],
+['kitchen','Kitchen','Looking northwest','Standing 8″ inside the 5′ kitchen opening, near its east end. The west return wall hides the WC door. The first flight is beyond the dining table.'],
+['hall','Hall by kitchen','Looking west','The closed 2′6″ pocket door is to the left of the dining table. The upper flight rises above it toward the living room.'],
+['foyer','Front foyer','Looking north','Standing 2′ inside the main door. The 5′ foyer and living partition limit the view to part of the dining area and first flight.'],
+['dining','Dining edge','Looking northwest','A closer view from the southeast edge of the dining area. The landing window sits above the turn. The higher window follows the second flight.']]
+const btns=cams.map(([id,label],i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>update(i);get('cameras').append(b);return b})
+let current=0,photo=true
+get('real21').onclick=()=>{photo=true;update(current)}
+get('measured21').onclick=()=>{photo=false;update(current)}
+function update(i){
+ current=i
+ get('real21').setAttribute('aria-pressed',photo)
+ get('measured21').setAttribute('aria-pressed',!photo)
+ const [file,title,dir,desc]=cams[i]
+ get('direction').textContent=dir.toUpperCase();get('sceneHeading').textContent=title;get('sight').textContent=desc
+ get('shot').alt=title+' — '+desc;get('large').href=get('shot').src=file+(photo?'-photo21.png':'-model.png')
+ btns.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+}
+for(let i=0;i<21;i++){
+ const first=i<10,x=first?84+17.5*i:0,y=first?0:84+17.5*(i-10),w=first?17.5:84,h=first?84:17.5
+ get('rises').insertAdjacentHTML('beforeend','<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#ede2ce" stroke="#978468" stroke-width=".6"/><text text-anchor="middle" fill="#173e39" x="'+(x+w/2)+'" y="'+(y+h/2+4)+'" font-size="11">'+(first?10-i:i+2)+'</text>')
+}
+function initCamera(){const index=cams.findIndex(c=>c[0]===location.hash.slice(1));if(index>=0)update(index)}
+update(0);initCamera();window.addEventListener('hashchange',initCamera)
+}
+</script>

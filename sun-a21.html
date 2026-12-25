@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sunlight · Sirhind A2.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#213e37;font:15px/1.45 system-ui}header{background:#163c36;color:white;padding:14px 4%;display:flex;justify-content:space-between}a{color:inherit}main{max-width:1260px;padding:18px;margin:auto}h1{font:32px Georgia;margin:0 0 14px}.panel{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}aside,section{background:#fff;border:1px solid #d9ddcf;border-radius:12px;padding:15px}#stage{position:relative;aspect-ratio:3/2;overflow:hidden;background:#f5f3ea;border-radius:6px}#stage.plan{aspect-ratio:30/34;max-height:66vh;margin:auto}img,canvas{position:absolute;width:100%;height:100%;inset:0}canvas{pointer-events:none}button,select{border:1px solid #bdcfc6;background:#fff;border-radius:7px;padding:8px;color:#143a32;font:inherit;cursor:pointer}button[aria-pressed=true],#play{background:#146252;color:white}nav{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}b{font-weight:650}#time{font:38px Georgia}input{width:100%;accent-color:#146252;margin:15px 0}label{display:block;margin-top:14px}select{width:100%}.between{display:flex;justify-content:space-between;align-items:center}p{font-size:14px}#stats{background:#f6f4ea;padding:10px;margin-top:14px;border-radius:8px}.legend{font-size:13px;margin-top:10px}details{padding:14px}summary{cursor:pointer}small{color:#617066} @media(max-width:850px){.panel{display:flex;flex-direction:column}main{padding:9px}section,aside{padding:10px}#stage.plan{max-height:none}h1{font-size:25px}}
+#controls{background:#153e38;color:white;padding:14px;border-radius:8px;margin-top:10px}#controls button{background:#325951;color:white}#controls #play{background:#ffc067;color:#143832}#needle{font-size:24px;display:inline-block}#controls .between{flex-wrap:wrap;gap:4px}#controls input{accent-color:#ffc067}#time{font-size:28px}#base{background-repeat:no-repeat}#stats{font-size:13px}progress{width:64px;height:8px;accent-color:#bb790b}aside label{margin-top:6px}table{width:100%;text-align:right}td:first-child,th:first-child{text-align:left}section{align-self:start}#stage.plan{width:min(100%,58vh)}@media(max-width:580px){main{padding:6px}section,aside{padding:9px}#controls{padding:8px}#time{font-size:22px}#controls button{padding:6px}h1{font-size:25px}}#controls small{color:#f4f7ef}#controls #angles{color:#fff}</style><header><b>A2.1　/　SIRHIND</b><a href="view.html#a21" target="_top">Return to floor plan</a></header>
+<main><h1>Sunlight simulator</h1><div class="panel">
+<section><nav><button id="photo">Photo</button><button id="model">Measured model</button><button id="plan">Plan</button><a id="tour" style="margin:auto 0 auto auto">Walkthrough ↗</a></nav><div id="stage"><div id="base" style="position:absolute;inset:0" role="img" aria-label="A2.1 sunlight study"></div><canvas id="mask"></canvas></div>
+<div id="controls"><div class="between"><span id="time"></span><button id="play">▶ Play</button><button id="noon">12:30</button><button id="late">16:00</button><span id="needle">↑</span></div><input id="clock" type="range" min="300" max="1200" step="1" value="960" aria-label="Time IST">
+<div class="between"><small><span id="rise"></span></small><b>IST</b><small><span id="set"></span></small></div>
+<p id="angles"></p>
+</div><div class="legend">Gold shows direct sunlight. Unlit areas may still receive indirect daylight.</div><p id="note"></p></section>
+<aside><nav><button id="winter">Winter · Dec 21</button><button id="summer">Summer · Jun 21</button></nav>
+<label>Viewpoint<select id="cams"></select></label><label>Show light from<select id="source"><option value="all">All five openings</option><option value="stair">Two stair windows</option><option value="1">Stair turn · 3′ × 7′</option><option value="2">Upper flight · 6′ × 6′</option><option value="west">10′ west living window</option><option value="south">South living and kitchen</option><option value="4">Living · south</option><option value="5">Kitchen · south</option></select></label>
+<label>West obstruction above floor<select id="wall"><option value="0">None · open street</option><option value="4">4′ high</option><option value="6">6′ high</option><option value="8">8′ high</option></select></label>
+<label>Glass solar transmission　<b id="tau"></b><input id="glass" type="range" min="0" max="100" step="5" value="60"></label><div id="power"></div><div id="stats"></div><p id="read"></p></aside></div>
+<details><summary>Model and limits</summary><p>Sirhind · 30.62° N, 76.37° E · IST. The rear axis points about 2.97° east of true north, inferred from the two supplied west boundary points. Solar direction uses <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">NOAA solar equations</a> for 2026. Sunrise and sunset use −0.833°. Direct sunlight begins above 0°. Clear sky direct normal irradiance uses 1353 × 0.7 raised to the power (air mass to 0.678), with Kasten–Young air mass. Glass transmission defaults to 60%. Face values precede shading and filtering. Surface averages include shaded samples as zero.</p>
+<p>Rays are traced from the measured model to the west and south openings through 6″ reveals. West stair glazing spans 9′6″–16′6″ and 14′6″–20′6″ above floor. Living glazing is assumed 2′–10′, kitchen 3′6″–10′. The east wall is solid. The upper slab is modeled around the stair and dining void. Doors are closed. Large furniture, flights and the enclosed powder room cast approximate shadows. Thin rails, window frames, shading fins, trees, neighboring buildings and weather are excluded. The optional west wall is 3′ from the house.</p>
+<p>Room percentages are sample points in direct beam on the open floor or table, excluding modeled furniture footprints from the floor. Color strength uses incidence angle and a simplified low-sun falloff. The background is a static illustration. This is a geometric study, not measured lux or a heat-load calculation.</p></details></main>
+<script src="sun-a21.js"></script><script>
+const $=id=>document.getElementById(id),can=$('mask'),ctx=can.getContext('2d'),names=['Plan','Living','Kitchen','Hall','Foyer','Dining','Lounge','Screen','West','Entry','Start','Turn','Arrival','Cook'],maps={}
+let cam=0,day=355,interval,waiting=false
+let modeView='photo',last=4
+const labels=['Floor plan','Living → dining','Kitchen → stairs','Hall → west stair windows','Front foyer','Dining → stairs','Dining → living','Sofa → TV','Living → west window','Foyer → front door','First flight','Stair turn','Upper landing','Kitchen → south window']
+labels.forEach((n,i)=>$('cams').add(new Option(n,i)))
+$('cams').onchange=()=>change(+$('cams').value)
+for(const v of ['photo','model','plan'])$(v).onclick=()=>{if(v!=='plan')modeView=v;change(v==='plan'?0:last)}
+const times=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')
+const horizon={}
+for(let d of [172,355]){
+let m=300,n=1200
+while(sun(d,m).alt<-.833)m++
+while(sun(d,n).alt<-.833)n--
+horizon[d]=[m,n]}
+$('noon').onclick=()=>{$('clock').value=750;paint()}
+$('late').onclick=()=>{$('clock').value=960;paint()}
+$('glass').oninput=()=>paint()
+async function loadDepth(key,data){
+ const stream=new Blob([Uint8Array.from(atob(data),v=>v.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate'))
+ maps[key]=new Uint16Array(await new Response(stream).arrayBuffer());paint()
+}
+function change(i){
+ cam=i;if(i)last=i
+ $('cams').value=i
+ for(const v of ['photo','model','plan'])$(v).setAttribute('aria-pressed',v===(i?modeView:'plan'))
+ const key=names[i].toLowerCase()
+ $('stage').classList.toggle('plan',!i);const bg=$('base').style,pos=i-6
+ $('tour').href='walk-a21.html#'+names[last].toLowerCase()
+ if(!i)bg.background='url(sun-zone.svg) center/100% 100%'
+ else if(modeView==='model'||pos<0)bg.background='url(ideation/'+key+(modeView==='model'?'-model.png':'-photo21.png')+') center/100% 100%'
+ else bg.background='url(camera21-'+(pos<4?1:2)+'.png) '+(pos%2?'99.8%':'0.2%')+' '+(pos%4>=2?'99.8%':'0.2%')+' / 200.5% 200.5% no-repeat'
+ can.width=i?540:300;can.height=i?360:340
+ if(i&&!maps[key]&&!document.querySelector('script[src="sun-'+key+'.js"]')){let s=document.createElement('script');s.src='sun-'+key+'.js';document.body.append(s)}
+ paint()
+}
+function paint(){
+ const min=+$('clock').value,S=sun(day,min),ray=trace(S,+$('wall').value),mode=$('source').value
+ const tau=+$('glass').value/100,am=S.z>0?1/(S.z+.50572*(6.07995+S.alt)**-1.6364):0
+ const beam=S.z>0?1353*.7**(am**.678)*tau:0,watts=beam*Math.max(0,S.z)
+ $('tau').textContent=Math.round(tau*100)+'%'
+ $('power').innerHTML='Sunlit horizontal · <b>'+Math.round(watts)+' W/m²</b><br><small>Unshaded glass · W/m²　West '+Math.round(beam*Math.max(0,-S.x))+'　South '+Math.round(beam*Math.max(0,S.y))+'</small>'
+ $('rise').textContent='Sunrise '+times(horizon[day][0]);$('set').textContent='Sunset '+times(horizon[day][1])
+ $('needle').style.transform='rotate('+(S.az-2.97)+'deg)'
+ $('base').style.filter=cam?'brightness('+(S.z<=0?.42:.74+.22*Math.sqrt(S.z))+')':''
+ const allowed=id=>tau>0&&id>0&&(+mode===id||mode==='all'||mode==='west'&&id===3||mode==='stair'&&id<3||mode==='south'&&id>3)
+ $('time').textContent=String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0')
+ $('winter').setAttribute('aria-pressed',day===355);$('summer').setAttribute('aria-pressed',day===172)
+ $('angles').textContent=S.z<=0?'Sun below horizon':Math.round(S.alt)+'° altitude · '+Math.round(S.az)+'° azimuth '+['N','NE','E','SE','S','SW','W','NW'][Math.round(S.az/45)%8]
+ const buf=ctx.createImageData(can.width,can.height),pix=buf.data,dep=maps[names[cam].toLowerCase()]
+ const tilt=[0,S.x,-S.x,S.y,-S.y,S.z,-S.z]
+ const fall=Math.min(1,beam/540)
+ if(S.z>0&&(!cam||dep))for(let a=0;a<pix.length;a+=4){
+ let x,y,z,inc
+ if(cam){inc=tilt[dep[a+3]];if(!(inc>.001))continue;x=dep[a]/800;y=dep[a+1]/800;z=dep[a+2]/800}
+ else{x=2.5+(a/4%300+.5)/10;y=29.5+(Math.floor(a/1200)+.5)/10;z=0;inc=S.z
+ for(const b of solids)if(b[2]<10&&x>b[0]&&x<b[3]&&y>b[1]&&y<b[4])z=Math.max(z,b[5])
+ if(z>=10)continue}
+ if(allowed(ray(x,y,z))){pix[a]=255;pix[a+1]=cam?193:161;pix[a+2]=39;pix[a+3]=Math.round((cam?157:208)*fall*Math.sqrt(inc))}
+ }
+ ctx.putImageData(buf,0,0)
+ $('note').textContent=cam&&!dep?'Loading measured surfaces…':cam?labels[cam]+(modeView==='photo'?' · Approximate overlay on a concept photo':' · Measured camera geometry'):'North ↑ · Stair and dining, living, entry and kitchen. The plan shows upper stair surfaces above the WC.'
+ let stats=''
+ for(const [label,x0,x1,y0,y1,z] of [['Living floor',3.5,15.5,47.75,62.5,0],['Dining floor',7.5,17.25,34.5,46.5,0],['Stair turn',3.5,7.5,30.5,34.5,11*140/276],['Dining table',11.25,14.25,37.75,43.75,2.5],['Front foyer',16,21,51.5,62.5,0],['Kitchen floor',21.5,31.5,48.5,62.5,0]]){
+ let n=0,c=0
+ for(let x=x0+.0625;x<x1;x+=.125)for(let y=y0+.0625;y<y1;y+=.125){
+ if(!z&&solids.some(b=>b[2]<3&&x>b[0]&&x<b[3]&&y>b[1]&&y<b[4]))continue
+ n++;if(allowed(ray(x,y,z)))c++}
+ stats+='<tr><td>'+label+'<br><progress max="1" value="'+c/n+'"></progress></td><td>'+(c&&c/n<.005?'&lt;1':Math.round(c/n*100))+'%</td><td>'+Math.round(watts*c/n)+'</td></tr>'
+ }
+ $('stats').innerHTML='<table><tr><th>Surface</th><th>Sunlit</th><th>Avg W/m²</th></tr>'+stats+'</table>'
+ $('read').textContent='Percentages show sunlit area, excluding diffuse daylight. Open the model notes for assumptions.'
+}
+$('winter').onclick=()=>{day=355;paint()};$('summer').onclick=()=>{day=172;paint()}
+$('clock').oninput=$('wall').onchange=$('source').onchange=paint
+$('play').onclick=()=>{if(interval){clearInterval(interval);interval=null;$('play').textContent='▶ Play'}else{$('play').textContent='Pause';interval=setInterval(()=>{$('clock').value=+$('clock').value>=1200?300:+$('clock').value+10;paint()},190)}}
+const initial=names.map(n=>n.toLowerCase()).indexOf(new URLSearchParams(location.search).get('camera'))
+change(initial<0?4:initial)
+</script></html>

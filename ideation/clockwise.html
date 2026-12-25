@@ -1,0 +1,213 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A2.1 · Measured landing</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#233d39;font:16px/1.45 system-ui;margin:0}main{max-width:1200px;margin:auto;padding:22px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}small{letter-spacing:1.5px;font-weight:bold;font-size:12px}a{color:#116559}h1,h2,h3{font:normal 34px Georgia;margin:14px 0}h2{font-size:25px}h3{font-size:21px}section{display:grid;grid-template-columns:1fr 1fr;gap:16px}article,figure{margin:0;border-radius:14px;overflow:hidden;background:#fffefa;border:1px solid #deded7}article{padding:15px}img,svg{width:100%;display:block}figcaption{padding:12px}p{font-size:14px}svg text{font:15px system-ui;fill:#25423b;text-anchor:middle}svg .dim{font-weight:bold;fill:#086852}svg path{fill:none;stroke:#39554e;stroke-width:1.4}svg .guide{stroke:#158673;stroke-dasharray:6 5}input{accent-color:#146555;width:100%}output{font-weight:bold;color:#086852}aside{background:#eee7d7;padding:14px;border-radius:10px;font-size:14px} @media(max-width:780px){section{display:block}main{padding:10px}article,figure{margin-bottom:14px}h1{font-size:27px}}
+@media(max-width:780px){.photos{display:grid;gap:5px}.photos figcaption{padding:6px;font-size:13px}}canvas{width:100%;display:block}button{cursor:pointer;font:600 14px system-ui;padding:10px 15px;border-radius:8px;border:1px solid #156359;background:white;color:#165749}button[aria-pressed=true]{background:#165749;color:white}nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}summary{cursor:pointer;color:#146555;padding:15px 0}#hero{background:#fffefa;border-radius:14px;border:1px solid #deded7}#hero canvas{max-width:960px;margin:auto}#hero p{padding:0 16px}#renders{display:grid;grid-template-columns:1fr 1fr;gap:12px}#renders[hidden],#hero[hidden]{display:none}@media(max-width:730px){#renders{grid-template-columns:1fr}h1{font-size:25px}#hero{overflow:auto}#hero canvas{min-width:575px}} </style>
+<main><header><small>A2.1　/　COMPACT U　·　IDEATION</small><a href="a21.html">Measured plans ↗</a></header>
+<h1>How high is the landing?</h1>
+<nav><button id="profile">Side elevation</button><button id="south">From stair approach</button><button id="north">From main door</button></nav>
+<div id="hero"><canvas width="1800" height="960" id="elevation"></canvas><p>Side elevation through the lower flight, looking west. Both stair directions have the same rise. The 6′ figure stands on the ground floor beside the landing. The door is projected for scale.</p></div>
+<div id="renders" hidden><figure><figcaption>Clockwise</figcaption><canvas></canvas></figure><figure><figcaption>Anticlockwise</figcaption><canvas></canvas></figure></div>
+<p id="caption"></p>
+<aside><b>12 rises × 6.087″ ≈ 6′1″</b> to the finished landing. The floor-to-floor assumption is 11′8″. The horizontal length is 9′2″ for 11 treads, plus 4′ for the landing.</aside>
+<details><summary>Earlier finish references · not to scale</summary><h2>Main door → living room</h2><section class="photos"><figure><figcaption><b>Clockwise</b></figcaption><a href="clockwise-0.png"><img src="clockwise-0.png" alt="Clockwise · Main door → living room"></a></figure><figure><figcaption><b>Anticlockwise</b></figcaption><a href="anticlockwise-0.png"><img src="anticlockwise-0.png" alt="Anticlockwise · Main door → living room"></a></figure></section><h2>Stair approach → front door</h2><section class="photos"><figure><figcaption><b>Clockwise</b></figcaption><a href="clockwise-1.png"><img src="clockwise-1.png" alt="Clockwise · Stair approach → front door"></a></figure><figure><figcaption><b>Anticlockwise</b></figcaption><a href="anticlockwise-1.png"><img src="anticlockwise-1.png" alt="Anticlockwise · Stair approach → front door"></a></figure></section><p>Tap a photo to enlarge. The renders illustrate the sightlines. Step counts, railings and window details vary. No storage is proposed.</p>
+</details><h2>Clockwise measurements</h2><p>The anticlockwise option mirrors the flights. Height and run stay the same.</p><section><article><h2>Ground floor · 112 sq ft</h2>
+<svg viewBox="0 0 540 520" aria-label="Scaled stair and foyer plan, north up">
+<rect x="60" y="33" width="420" height="432" fill="#faf7ed"/>
+<path d="M60 33V465H336M408 465H480V117" style="stroke-width:6"/>
+<g fill="#efd0a1" stroke="#77694d"><rect x="168" y="149" width="96" height="220"/><rect x="60" y="369" width="204" height="96"/><rect x="60" y="169" width="96" height="200" fill="#eddfca"/></g>
+<path id="treads"/><path d="M60 149H32V465H60M60 465V490H264V465M60 369H32M168 149H32"/>
+<text transform="translate(21 259) rotate(-90)">9′2″ run</text><text transform="translate(21 417) rotate(-90)">4′</text><text x="162" y="510" class="dim">8′6″ wide</text>
+<path d="M168 149H264" style="stroke:#008167;stroke-width:5"/><text x="216" y="139" class="dim">First riser</text>
+<rect x="460" y="165" width="20" height="96" fill="#bb9665"/><text x="443" y="219" transform="rotate(-90 443 219)">10″ cabinet</text>
+<path class="guide" d="M264 321H480M264 244H460M372 465V93H216V113"/>
+<text x="362" y="233" class="dim">8′2″</text><text x="355" y="310" class="dim">9′</text>
+<path d="M408 465V393M336 465A72 72 0 0 1 408 393M264 410H336M336 399V421"/>
+<text x="300" y="401" class="dim">3′</text><text x="372" y="488">3′ door</text>
+<text x="162" y="410">Turn right ←</text><text x="162" y="432">Landing +6′1″</text>
+<rect x="176" y="245" width="80" height="29" fill="#fffaf1"/><text x="216" y="265">12 up ↓</text>
+<rect x="67" y="245" width="82" height="29" fill="#fffaf1"/><text x="108" y="265">↑ 11 up</text>
+<text x="202" y="65">4′10″ approach to living</text><text x="444" y="65">N ↑</text>
+<path d="M480 149H505V465H480"/><text transform="translate(526 307) rotate(-90)" class="dim">13′2″ from inside front wall</text>
+</svg><p>Walk north past the stair, turn left across the approach, then face south to climb. The first step is 6′ left of the door centreline at the walking centre of the flight.</p></article>
+<article><h2>Empty space under the lower flight</h2>
+<svg viewBox="0 0 540 360" aria-label="Side section of stair from foyer, landing on left">
+<path id="stair" style="stroke-width:3"/>
+<path id="soffit" style="fill:#d7ede2;stroke:#128069"/>
+<path d="M36 274H510M36 277V301H492V277M174.53 274V301"/>
+<text x="105" y="324">4′ landing</text><text x="333" y="324">9′2″ run</text>
+<path d="M36 47V24H492V47"/><text x="264" y="17">13′2″</text>
+<text x="101" y="50">+6′1″</text><text x="111" y="149">Below landing</text><text id="max" x="111" y="174" class="dim"/>
+<path id="probe" class="guide"/><text id="height" x="278" y="260" class="dim"/>
+<text x="97" y="352">Front wall</text><text x="447" y="352">First step</text>
+</svg>
+<label for="at">Distance from first riser toward front wall · <output id="pos"></output></label><input type="range" min="0" max="158" value="84" id="at">
+<p>Estimated clear height <output id="clear"></output></p>
+<label>Assumed vertical depth below pitch line <select id="depth"><option>6</option><option selected>8</option><option>10</option><option>12</option></select> inches</label>
+<p id="bands"></p><aside>Concept estimate only. The final underside depends on the stair slab, finishes, supports and beams. The area under the landing is too low for standing. No storage has been installed or drawn.</aside>
+</article></section>
+<p>11′ clear ceiling + assumed 8″ slab and finishes = 11′8″ floor to floor. 23 equal risers of 6.087″, with 11 and 10 treads at 10″. Two 4′ flights and a 6″ centre separation. Dimensions precede rail projections. Verify structure, headroom and actual clear widths before construction.</p></main>
+<script>
+const $=s=>document.getElementById(s),r=140/23,k=456/158
+let tread='',profile='M36 '+(274-12*r*k)+'H'+(36+48*k)
+for(let i=1;i<=11;i++){tread+='M168 '+(369-20*i)+'h96';if(i<=10)tread+='M60 '+(369-20*i)+'h96';profile+='v'+r*k+'h'+10*k}
+$('stair').setAttribute('d',profile+'V274');$('treads').setAttribute('d',tread)
+function ft(n){n=Math.round(n);return Math.floor(n/12)+'′'+n%12+'″'}
+function update(){
+const d=+$('depth').value,x=+$('at').value,h=Math.max(0,Math.min(12*r,r*(1+x/10))-d),peak=12*r-d,q=492-x*k
+$('pos').value=ft(x);$('clear').value=ft(h)
+$('max').textContent='≈ '+ft(peak)
+$('soffit').setAttribute('d','M36 274V'+(274-peak*k)+'H'+(36+48*k)+'L'+(492-Math.max(0,(d/r-1)*10)*k)+' 274Z')
+$('probe').setAttribute('d','M'+q+' 274v'+(-h*k));$('height').setAttribute('x',Math.min(490,Math.max(56,q)));$('height').textContent=ft(h)
+$('bands').textContent='Approximate length under the sloping flight alone, excluding the landing. '+[36,48,60].map(n=>ft(n)+' high or more for '+ft(Math.max(0,110-((n+d)/r-1)*10))).join(' · ')
+}
+$('at').oninput=$('depth').onchange=update;update()
+</script>
+<script>
+const R=140/276,T=10/12,H=140/12;
+function drawDoor(canvas,i,south){
+const W=1400,h=1000,k=W*(south?.54:.54),angle=(south?0:19)*Math.PI/180,C=Math.cos(angle),S=Math.sin(angle)
+canvas.width=W;canvas.height=h
+let ctx=canvas.getContext('2d'),img=ctx.createImageData(W,h),px=img.data,zbuf=new Float32Array(W*h)
+px.fill(255)
+function view(x,y,z){if(south)return [8.65-x,5.25-z,y+3.5];x-=13;y=17.9-y;return [x*C+y*S,5.25-z,y*C-x*S]}
+function face(points,color,shade=1){
+ let pts=points.map(v=>view(...v)),out=[]
+ for(let j=0;j<pts.length;j++){
+ let a=pts[j],b=pts[(j+1)%pts.length]
+ if(a[2]>.12)out.push(a)
+ if((a[2]>.12)!=(b[2]>.12))out.push(a.map((v,l)=>v+(b[l]-v)*(.12-a[2])/(b[2]-a[2])))
+ }
+ if(out.length<3)return
+ out=out.map(([x,y,d])=>[W/2+k*x/d,h*.49+k*y/d,1/d])
+ let red=(color>>16)*shade,g=((color>>8)&255)*shade,bl=(color&255)*shade
+ for(let j=2;j<out.length;j++){
+ let [a,b,c]=[out[0],out[j-1],out[j]],den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1])
+ if(Math.abs(den)<.00001)continue
+ let x0=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0]))),x1=Math.min(W-1,Math.ceil(Math.max(a[0],b[0],c[0]))),y0=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1]))),y1=Math.min(h-1,Math.ceil(Math.max(a[1],b[1],c[1])))
+ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+ let u=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(y-c[1]))/den,v=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(y-c[1]))/den,w=1-u-v
+ if(u<-.00001||v<-.00001||w<-.00001)continue
+ let inv=a[2]*u+b[2]*v+c[2]*w,p=y*W+x
+ if(inv<zbuf[p])continue
+ zbuf[p]=inv
+ let light=.965+.05*y/h+.015*x/W
+ px[p*4]=red*light;px[p*4+1]=g*light;px[p*4+2]=bl*light
+ }
+ }
+}
+function B(x,y,z,w,d,t,col){
+ let X=x+w,Y=y+d,Z=z+t
+ if(south)face([[x,y,z],[X,y,z],[X,y,Z],[x,y,Z]],col,.93);else face([[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]],col,.94)
+ if(x<(south?8.65:13))face([[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]],col,.82)
+ if(X>(south?8.65:13))face([[x,y,z],[x,Y,z],[x,Y,Z],[x,y,Z]],col,.87)
+ let q=z>5.25?z:Z
+ face([[x,y,q],[X,y,q],[X,Y,q],[x,Y,q]],col,z>5.25?.76:1.03)
+}
+const plaster=0xfff7e9,wood=0xc38c59,metal=0x33413e
+if(south){
+ B(0,18,0,18,.3,23,plaster)
+ B(11.35,17.83,0,3.3,.17,8.15,metal)
+ B(11.5,17.77,0,3,.08,8,wood)
+ for(let j=1;j<12;j++)B(11.5+j*.25,17.74,0,.012,.03,8,0x956443)
+ B(11.7,17.64,3,.07,.12,1.3,metal)
+ B(9.5,17.87,2,2,.1,6,metal);B(9.6,17.84,2.1,1.8,.04,5.8,0xdcf1f4)
+ B(.75,17.83,9.5,7,.15,9,metal);B(.87,17.79,9.62,6.76,.05,8.76,0xe2f5fc)
+ for(let x of [3.08,5.42])B(x,17.73,9.5,.07,.06,9,metal)
+}
+B(-1,-17,-.25,32,36,.25,0xe4dac9)
+for(let x=0;x<30;x+=3)for(let y=-15;y<18;y+=3) B(x,y,0,2.985,2.985,.012,(x+y)%2?0xf1e8db:0xeee5d7)
+B(-.5,-15,0,.5,33,24,plaster);B(0,-15,0,28,.5,24,plaster)
+B(17.5,3.5,0,.5,15,11,plaster);B(17.43,3.5,0,.07,15,.32,0xbba991)
+B(0,-15,11,29,7.5,.667,plaster);B(0,-7.5,11,15,7.5,.667,plaster)
+B(12,0,11,16,19,.667,plaster);B(0,-15,23,30,34,1,plaster)
+B(15,-7.5,11,12,.15,1,wood);B(17.15,3.5,0,1,.5,11,plaster)
+function windowWall(y,z,d,t){
+B(0,y,z,.07,d,t,metal);B(.07,y+.13,z+.15,.04,d-.26,t-.3,0xe0f4f9)
+B(.115,y+.13,z+.15,.02,d-.26,t*.34,0xacc4a1)
+for(let j=1;j<4;j++)B(.14,y+j*d/4,z,.06,.08,t,metal)
+B(.14,y,z+t*.74,.05,d,.09,metal)
+}
+windowWall(-11,2,10,8);windowWall(8.9,9.5,6,9)
+B(1,-11,.02,11,10,.04,0xd8c7aa)
+B(1.5,-5,.08,10,3,1.25,0x969c97)
+for(let x=1.5;x<11;x+=2.5){B(x,-4,1.32,2.46,2,1.42,0xb5b8ae);B(x,-5,1.34,2.46,1,.34,0xced0c7)}
+B(3,-14.4,.1,9,.9,1.6,wood);B(4.3,-14.35,2.3,6.4,.13,3.7,0x202c2d)
+B(14,-14.45,0,3,.15,7.5,wood);B(16.55,-14.25,3,.09,.1,1,metal)
+B(17,-14.5,0,7,.5,11,plaster)
+B(18,-6,2.6,6,3,.28,wood)
+for(let x of [18,20,22])B(x,-2.5,0,1.65,.22,3.4,0x998374)
+function rail(x,y,X,Y,z,Z){
+ let n=Math.ceil(Math.hypot(x-X,y-Y)/.44)
+ for(let j=0;j<=n;j++)B(x+(X-x)*j/n,y+(Y-y)*j/n,z+(Z-z)*j/n,.055,.055,3,metal)
+ for(let j=0;j<n*4;j++)B(x+(X-x)*j/n/4,y+(Y-y)*j/n/4,z+(Z-z)*j/n/4+3,.13,.13,.12,wood)
+}
+rail(15,-7.5,15,3.5,H,H)
+function flight(x,y,u,v,n,start){
+ for(let j=0;j<n-1;j++){
+ let a=x+u*T*j+Math.min(0,u*T),b=y+v*T*j+Math.min(0,v*T),z=(start+j+1)*R,w=u?T:4,d=v?T:4
+ B(a,b,z-R-.12,w,d,R+.06,0xd3ae88);B(a-.025,b-.025,z-.09,w+.05,d+.05,.09,wood)
+ }
+}
+function land(x,y,w,d,n){B(x,y,n*R-.54,w,d,.45,plaster);B(x,y,n*R-.09,w,d,.09,wood)}
+
+
+const lo=i?0:4.5,hi=i?4.5:0,foot=14-11*T,top=14-10*T
+flight(lo,foot,0,1,12,0);land(0,14,8.5,4,12);flight(hi,14,0,-1,11,12)
+for(let side of [0,3.95]){
+ rail(lo+side,foot,lo+side,14,R,12*R)
+ rail(hi+side,14,hi+side,top,12*R,H)
+}
+rail(8.45,14,8.45,18,12*R,12*R)
+B(0,14,0,8.5,4,12*R-.54,plaster)
+B(16.667,5.5,0,.833,4,3.4,wood)
+B(0,0,11,8.5,foot,.667,plaster);B(hi,foot,11,4,top-foot,.667,plaster)
+B(8.5,0,11,3.5,18,.667,plaster)
+rail(8.5,foot,8.5,18,H,H)
+ctx.putImageData(img,0,0)
+if(south){
+ const scale=k/17.5,X=x=>W/2+(8.65-x)*scale,Y=z=>h*.49+(5.25-z)*scale
+ ctx.strokeStyle='#07675b';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(X(8.5),Y(12*R));ctx.lineTo(X(0),Y(12*R));ctx.stroke()
+ ctx.setLineDash([10,6]);ctx.beginPath();ctx.moveTo(X(10.1),Y(12*R));ctx.lineTo(X(8.5),Y(12*R));ctx.stroke();ctx.setLineDash([])
+ ctx.save();ctx.translate(X(9.4),Y(0));ctx.scale(scale/12,scale/12);person(ctx);ctx.restore()
+ ctx.font="bold 26px system-ui";ctx.fillStyle='#075d52';ctx.fillText("6′1″",X(10.2),Y(12*R)-16)
+ ctx.fillText("6′",X(9.55),Y(0)+32)
+}
+}
+
+function person(c){
+ c.fillStyle='#21554f';c.beginPath();c.ellipse(0,-67,3.65,5,0,0,Math.PI*2);c.fill()
+ c.fill(new Path2D('M-2 -63L-2 -61 Q-10 -60 -10 -57L-11 -39L-10 -30L-8 -30L-7 -42L-6 -50L-6 -39L-7 -34L-6 -17L-5 -3L-8 -1L-8 0H-2L-1 -29L0 -32L2 -18L3 0H9L9 -1L6 -3L7 -18L7 -34L6 -40L6 -51L8 -41L9 -30L11 -30L11 -43L10 -57Q9 -60 2 -61L2 -63Z'))
+}
+function drawProfile(){
+let c=$('elevation').getContext('2d');c.scale(7.5,7.5);c.translate(0,112)
+const r=140/23,h=12*r,green='#12685c',oak='#bb8351'
+function rect(x,y,w,d,col){c.fillStyle=col;c.fillRect(x,y,w,d)}
+function line(x,y,X,Y,col='#465b56',w=.28){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}
+function text(x,y,v,size=3.7,col='#22413a'){c.textAlign='center';c.fillStyle=col;c.font='600 '+size+'px system-ui';c.fillText(v,x,y)}
+rect(8,-96,36,96,'#e8d3b8');for(let x=9;x<44;x+=3)line(x,-96,x,0,'#d2b28d',.21)
+rect(38,-43,.8,9,'#52483b');text(26,-100,'8′ door',4)
+c.save();c.translate(59,0);person(c);c.restore()
+rect(76,-h,48,8,'#ddd4c6');rect(76,-h,48,1.1,oak)
+c.fillStyle='#e5ddd2';c.beginPath();c.moveTo(124,-h);for(let j=0;j<11;j++){let y=-(11-j)*r;c.lineTo(124+10*j,y);c.lineTo(134+10*j,y)}c.lineTo(234,0);c.lineTo(124+10*(h-8)/r,0);c.lineTo(124,-h+8);c.fill()
+for(let j=0;j<11;j++){let x=124+10*j,y=-(11-j)*r;rect(x,y,10,1.05,oak);text(x+5,y+4.6,String(11-j),2.65)}
+text(100,-h-4,'Landing · rise 12',3.55)
+line(76,-h,124,-h,green,.65);c.setLineDash([1.3,1]);line(45,-h,76,-h,green,.34);c.setLineDash([])
+line(5,0,237,0,green,.55)
+function dim(x,y,Y){line(x,y,x,Y);for(let t of [y,Y])line(x-1,t,x+1,t)}
+dim(72,0,-h);c.save();c.translate(75,-h/2);c.rotate(-Math.PI/2);text(0,1.6,'6′1″',4.5,green);c.restore()
+text(59,6,'6′ tall');text(101,-34,'≈ 5′5″ clear',3.8);text(101,-28,'if 8″ thick',3.25)
+for(let x of [76,124,234])line(x,2,x,8)
+line(76,5,234,5);text(100,11,'4′ platform');text(179,11,'9′2″ · 11 treads')
+text(182,-97,'Finished landing height',4.4);text(182,-85,'6′1″',10,green);text(182,-76,'About 1″ above the figure',3.65)
+text(184,-67,'11′8″ floor to floor · 23 rises',3.2)
+}
+function select(v){
+for(let id of ['profile','south','north'])$(id).setAttribute('aria-pressed',id===v)
+$('hero').hidden=v!=='profile';$('renders').hidden=v==='profile'
+$('caption').textContent=v==='south'?'The green line marks the landing surface. The 6′ figure is at the same depth as its leading edge. Eye height is 5′3″.':v==='north'?'The near landing is above eye level. Look at the side elevation for its full height.':''
+if(v!=='profile')document.querySelectorAll('#renders canvas').forEach((el,i)=>drawDoor(el,i,v==='south'))
+}
+for(let id of ['profile','south','north'])$(id).onclick=()=>select(id)
+drawProfile();select('profile')
+
+</script>
