@@ -1,5 +1,11 @@
 # House design
 
+[A2.1.1-best floor plan](view.html#a211) · [Five-sheet architect PDF](Sirhind-A2.1.1-best.pdf) · [Original bedroom reference PDF](Bedroom-with-washroom-floor-plan.pdf)
+
+A2.1.1-best has a front powder room, a clear 5′ foyer and a wider attached bath in Bedroom 1. Print the review set at 100% on A3.
+
+[A2.2](a22.html) · [B.1](b1.html) · [Bedroom clearances](ideation/bedroom-pdf.html?wide=1)
+
 [A2.1 floor plan](view.html#a21) · [30-view walkthrough](walk-a21.html) · [Sunlight simulator](sun-a21.html) · [Bird’s-eye view](bird-a21.html) · [Architect PDF](Sirhind-A2.1.pdf)
 
 A2.1 includes the powder room under the upper flight. Use the measured model button on 13 walkthrough angles to compare the rendered photos with the geometry. The public simulator uses rounded coordinates for Sirhind.

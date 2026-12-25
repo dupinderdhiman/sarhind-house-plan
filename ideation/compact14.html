@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bedroom 1 · South wardrobe</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#173e37;font:15px/1.5 system-ui}header,nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{padding:13px 3%;background:#143e38;color:white;justify-content:space-between}a{color:inherit}header a{margin-left:15px}main{display:grid;grid-template-columns:minmax(0,1fr) 345px;max-width:1480px;margin:auto}article{min-width:0}nav{padding:10px;justify-content:center}button{border:1px solid #bccbc4;background:white;border-radius:7px;color:#17493e;font:inherit;padding:6px 10px;cursor:pointer}button[aria-pressed=true]{background:#175748;color:white}svg{width:100%;height:calc(100dvh - 120px);display:block;touch-action:none;cursor:grab;font: .57px Arial;user-select:none}aside{background:#fffdf8;padding:24px;max-height:calc(100dvh - 50px);overflow:auto}h1{font:34px/1.05 Georgia;margin:12px 0}small{letter-spacing:1.5px;color:#97622f}p{margin:12px 0}strong{font-weight:650}table{width:100%;font-size:14px;border-collapse:collapse}td{padding:7px 0;border-bottom:1px solid #dfded5}td+td{text-align:right}details{padding:10px 0;border-bottom:1px solid #ddd}summary{cursor:pointer;font-weight:650}.off .dim,.bare .furn,.air{display:none}.lit .air{display:block}.lit .furn{opacity:.46}
+@media(max-width:800px){main{display:block}aside{max-height:none}svg{height:80dvh}button{font-size:13px;padding:5px 7px}header{font-size:13px}}
+@page{size:A3 portrait;margin:10mm}@media print{header,nav,aside{display:none}main{display:block}svg{width:162.56mm;height:353.568mm;margin:auto}body{background:white}}
+</style>
+
+<style>main{grid-template-columns:minmax(0,1fr) 320px}svg{height:auto;max-height:80vh;cursor:default;touch-action:auto}article{padding:10px}button{font-size:14px}aside{max-height:none}h1{font-size:27px}@media(max-width:800px){main{display:block}}@media print{aside{display:block}svg{width:100%;height:auto}}</style>
+
+<style>svg{height:min(78vh,910px);max-height:none}nav{justify-content:center}aside{padding:20px}.highlight{background:#e4eee1;padding:12px;border-radius:8px}td{font-size:13px}td:nth-child(2){text-align:right;padding-right:10px}th{text-align:right;font-size:12px}th:first-child{text-align:left}#notes{font-size:14px}button{font-size:13px}@media(max-width:800px){svg{height:auto}}</style>
+
+<style>nav{justify-content:center;gap:6px}#map{height:76vh;max-height:900px}#facts td:nth-child(2){padding-right:0}#facts td{font-size:14px}aside{padding:18px}h1{font-size:27px}#facts{margin-bottom:16px}@media(max-width:800px){#map{height:auto}}</style>
+<header><b>BEDROOM 1　 /　 IDEATION</b><a href="bedroom1.html">Earlier sketch</a><a href="../a22.html">A2.2 plan</a></header>
+<main><article><nav><button id="a" onclick="draw(14)">14′ deep</button><button id="b" onclick="draw(15.5)">15′6″ proposed</button><button id="m" onclick="marks=!marks;draw(depth)">Dimensions</button><button id="l" onclick="bed=bed===6?6.75:6;draw(depth)">Longer bed</button></nav>
+<svg id="map" viewBox="-2.4 -2.6 19 20.65" aria-label="North up, bathroom on the east, wardrobe on the south and dresser at northwest"></svg></article>
+<aside><small>SKETCH 03　 /　 NORTH ↑</small><h1 id="title"></h1><p>The 3′ entry opens against the south wall. The bathroom now sits against the north wall, leaving the entrance open.</p>
+<table id="facts"></table>
+<p class="highlight" id="summary"></p>
+<p><b>Storage</b>　An 8′ sliding wardrobe runs along the south wall. The 15″ deep vanity in the northwest corner uses a tuck-under stool. The clearances assume the stool is stowed and no projecting bedside tables.</p>
+<p><b>Bathroom</b>　A 2′6″ sliding door opens onto the basin aisle. Allow for a waterproof pocket or an exterior sliding track. Verify fixture dimensions, wall build-up and clearances before construction.</p>
+<p><b>Site impact</b>　The bathroom and bedroom share a straight rear wall. The rear bedroom wall moves south while the lobby stays fixed. The north exit and window locations need coordination with the yard levels. A2.2 remains unchanged.</p></aside></main>
+<script>
+const $=id=>document.getElementById(id),ink='#213f3b',paper='#fffdf7',wood='#e6cba4',sage='#c8d9d1',water='#e0eff2',glass='#3886a1',leaf='#61855c'
+let out=''
+function box(x,y,w,h,c=ink,s='none',r=0){out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width=".052"/>'}
+function line(d,c=ink,w=.055,dash=''){out+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'}
+function txt(x,y,t,z=.58,c=ink,rot=0,weight=500){out+='<text transform="translate('+x+' '+y+') rotate('+rot+')" text-anchor="middle" font-size="'+z+'" font-weight="'+weight+'" stroke="#fffdf7" stroke-width=".15" paint-order="stroke" fill="'+c+'">'+t+'</text>'}
+function group(cls,f,tr=''){out+='<g class="'+cls+'" transform="'+tr+'">';f();out+='</g>'}
+const dim=f=>group('dim',f),furn=f=>group('furn',f)
+function label(x,y,name,size){txt(x,y,name,.63,ink,0,650);if(size)dim(()=>txt(x,y+.76,size,.53,'#306f66'))}
+function win(x,y,w,v=false){group('',()=>{box(0,0,w,.5,'#cdf1fa',glass);line('M0 .25H'+w,glass,.07)},'translate('+x+' '+y+')'+(v?' translate(.5 0) rotate(90)':''))}
+function door(x,y,w,angle=0,flip=1){group('',()=>{box(0,-.5,w,.5,paper);line('M0 0V'+w,'#946230',.11);line('M'+w+' 0A'+w+' '+w+' 0 0 1 0 '+w,'#947653',.05)},'translate('+x+' '+y+') rotate('+angle+') scale('+flip+' 1)')}
+function tree(x,y,r){for(let i=0;i<8;i++){let a=i*Math.PI/4;out+='<circle cx="'+(x+Math.cos(a)*r*.44)+'" cy="'+(y+Math.sin(a)*r*.44)+'" r="'+r*.53+'" fill="'+(i%2?'#97b987':'#a9c69a')+'" stroke="#72976c" stroke-width=".04"/>'}line('M'+(x-r*.45)+' '+y+'h'+r*.9+'m-'+r*.45+' -'+r*.45+'v'+r*.9,leaf,.12)}
+function car(x,y,rot){group('furn',()=>{box(0,0,15,6,'#e5e6e2','#697570',1.25);box(3,.45,9,5.1,'#a8bfc3',ink,.8);box(4.6,.62,6,4.76,'#faf9f5','#697570',.5);line('M1 1V5M14 1V5','#898b84',.16)},'translate('+x+' '+y+') rotate('+rot+')')}
+
+
+
+
+let marks=true,depth=14,bed=6
+function ft(n){let k=Math.floor(n*12);if(n*12-k>.49)return Math.floor(k/12)+'′'+k%12+'½″';return (k>=12?Math.floor(k/12)+'′':'')+(k%12?k%12+'″':'')}
+function measure(x,y,n,t,vertical=false){
+if(!marks)return
+group('',()=>{line('M0 0h'+n+'M0 -.14v.28M'+n+' -.14v.28','#28705d',.038);txt(n/2,-.08,t,.365,'#185944')},'translate('+x+' '+y+') rotate('+(vertical?-90:0)+')')}
+function draw(d){
+depth=d;out=''
+let gap=(d-2-6-1.25)/2,y=1.25+gap,wet=8
+for(let [k,v] of Object.entries({a:d===14,b:d!==14,m:marks,l:bed>6}))$(k).setAttribute('aria-pressed',v)
+txt(6.875,-1.93,'NORTH   /   REAR YARD',.44)
+box(-.5,-.5,14.75,d+1);box(0,0,13.75,d,paper)
+let top=wet-8
+box(9.25,0,4.5,wet+.5);box(9.75,top,4,8,water)
+box(9.25,8.5,4.5,d-11.5,'#f1f5ed');txt(11.5,(d+5.5)/2,'Open entry',.42)
+win(3.5,-.5,2.45);win(10.25,top-.5,3);win(-.5,1.43,2,true);win(-.5,y+6.25,2,true)
+door(8.75,0,2.5,0,-1);txt(7.48,-.8,'Rear exit',.36)
+door(13.75,d,3,90,-1)
+txt(15.5,d-1.5,'Entry',.42);measure(14.72,d-3,d-11.5,ft(d-11.5),true)
+box(0,0,3.25,1.25,wood,ink);line('M.18 .1h2.85',glass,.13);box(1,.28,1.25,.85,sage,ink,.2);txt(1.62,.78,'Dresser',.38)
+box(0,d-2,8,2,wood,ink);line('M.1 '+(d-1.87)+'h4.1m-.4 .11h4.1','#9b713b',.055)
+txt(4,d-.83,'Sliding wardrobe · 8′ × 2′',.43)
+box(0,y,bed,6,sage,ink,.16)
+for(let j of [.3,3.2])box(.27,y+j,1.24,2.5,paper,ink,.15)
+line('M1.83 '+y+'v6')
+txt(3.86,y+2.85,'Bed',.58);txt(3.86,y+3.56,ft(bed)+' × 6′',.46)
+group('',()=>{
+box(9.75,0,4,3,'#c2dfe5',ink);line('M9.75 0l4 3M13.75 0L9.75 3',glass)
+txt(11.75,1.3,'Shower',.47);txt(11.75,1.92,'4′ × 3′',.38)
+box(11,5.9,1.5,2.1,paper,ink,.6);box(11,7.6,1.5,.4,'#c9d7d1',ink,.08)
+txt(11.75,6.97,'WC',.41)
+box(12.75,3.25,1,1.9,paper,ink,.18);txt(13.3,4.2,'Basin',.32,ink,-90)
+box(9.25,3.1,.5,2.5,paper);line('M9.49 5.6V3.1l-.1.25m.1-.25.1.25','#9b713b',.082)
+txt(9.06,4.35,'2′6″ slider',.33,ink,-90)
+txt(11.75,5.63,'Bath · 4′ × 8′',.36)
+measure(9.75,4.45,3,'3′ aisle')
+},'translate(0 '+top+')')
+measure(1.9,y,gap,ft(gap),true);measure(3.6,d-2,gap,ft(gap),true)
+measure(bed,y+2.5,9.25-bed,ft(9.25-bed));measure(-1.15,d,d,ft(d),true);measure(0,d+1.2,13.75,'13′9″')
+
+txt(6.875,d+1.83,'SOUTH   /   STAIR WALL',.36)
+$('map').innerHTML=out
+$('title').textContent='Bedroom 1 · '+ft(d)
+$('facts').innerHTML=[['Door jamb to bath wall',ft(d-11.5)],['Suite inside walls','13′9″ × '+ft(d)],['Bathroom','4′ × 8′'],['Wardrobe','8′ × 2′'],['Sleeping bay','9′3″ × '+ft(d-2)],['Bay ratio','1:'+((d-2)/9.25).toFixed(2)],['North to dresser',ft(gap)],['South to wardrobe',ft(gap)],['Bed to partition',ft(9.25-bed)],['Rear wall shift',ft(19-d)]].map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>').join('')
+$('summary').textContent=bed>6?'The longer bed leaves 2′6″ at the foot. Test the overall frame length before deciding.':d===14?'The 14′ version fits. Its tightest bedside gap is about 2′4½″ before rounding.':'The bath moved 3 feet north, increasing the gap beside the entry from 1 foot to 4 feet.'
+}
+draw(15.5)</script></html>

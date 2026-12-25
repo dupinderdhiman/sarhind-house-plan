@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B.1 · Garden court house</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#173e37;font:15px/1.5 system-ui}header,nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{padding:13px 3%;background:#143e38;color:white;justify-content:space-between}a{color:inherit}header a{margin-left:15px}main{display:grid;grid-template-columns:minmax(0,1fr) 345px;max-width:1480px;margin:auto}article{min-width:0}nav{padding:10px;justify-content:center}button{border:1px solid #bccbc4;background:white;border-radius:7px;color:#17493e;font:inherit;padding:6px 10px;cursor:pointer}button[aria-pressed=true]{background:#175748;color:white}svg{width:100%;height:calc(100dvh - 120px);display:block;touch-action:none;cursor:grab;font: .57px Arial;user-select:none}aside{background:#fffdf8;padding:24px;max-height:calc(100dvh - 50px);overflow:auto}h1{font:34px/1.05 Georgia;margin:12px 0}small{letter-spacing:1.5px;color:#97622f}p{margin:12px 0}strong{font-weight:650}table{width:100%;font-size:14px;border-collapse:collapse}td{padding:7px 0;border-bottom:1px solid #dfded5}td+td{text-align:right}details{padding:10px 0;border-bottom:1px solid #ddd}summary{cursor:pointer;font-weight:650}.off .dim,.bare .furn,.air{display:none}.lit .air{display:block}.lit .furn{opacity:.46}
+@media(max-width:800px){main{display:block}aside{max-height:none}svg{height:80dvh}button{font-size:13px;padding:5px 7px}header{font-size:13px}}
+@page{size:A3 portrait;margin:10mm}@media print{header,nav,aside{display:none}main{display:block}svg{width:162.56mm;height:353.568mm;margin:auto}body{background:white}}
+</style>
+<header><b>SIRHIND　 /　 B.1</b><div><a href="view.html#a21">A2.1</a><a href="view.html">All plans</a></div></header>
+<main><article><nav><button data-area="0" aria-pressed="true">Site</button><button data-area="1">Suites</button><button data-area="2">Court</button><button data-area="3">Entry</button><button id="dims" aria-pressed="true">Dimensions</button><button id="furn" aria-pressed="true">Furniture</button><button id="light" aria-pressed="false">Daylight</button><button onclick="zoom(.78)">+</button><button onclick="zoom(1.28)">−</button><button onclick="print()">Print</button></nav>
+<svg xmlns="http://www.w3.org/2000/svg" id="map" viewBox="-4 -4 40 87" role="img" aria-label="B.1 north-up scaled plan of a two-bedroom home with a planted court"></svg></article>
+<aside><small>01　/　NEW CONCEPT</small><h1>Garden court house</h1><p>Enter beside the front garden. The view continues past the lounge to a six-seat family table and a planted court. Both bedrooms look north, away from the front drive.</p>
+<table><tr><td>Plot</td><td>32′ × 79′</td></tr><tr><td>Each sleeping area</td><td>13′9″ × 12′6″</td></tr><tr><td>Each dressing room</td><td>4′6″ × 7′6″</td></tr><tr><td>Each private bath</td><td>5′ × 7′6″</td></tr><tr><td>Living zone</td><td>12′6″ × 14′6″</td></tr><tr><td>Kitchen</td><td>10′6″ × 13′6″</td></tr><tr><td>Open court</td><td>7′ × 8′</td></tr><tr><td>Mandir</td><td>5′6″ × 6′6″</td></tr></table>
+<details open><summary>Daylight and ventilation</summary><p>Blue openings face the street, gardens or court. Keep the court open through future floors. Use high operable west stair windows with exterior fins and external south shading. The east bedroom has two north openings and a proposed high transfer vent over its lobby door to the court-facing hall.</p><p>Give the east bath a frosted operable window to the court. Use frosted transoms and independent exhaust for both dressers. Each has a 5′ wardrobe, a 2′6″ vanity bay and a 2′6″ aisle. Arrows show potential airflow only.</p></details>
+<details><summary>Family circulation</summary><p>The 4′ entry opens onto the hall. The 4′ strip north of the dining zone connects the bedroom doors. Both suites have private 3′3″ access lanes. The west side exit links the living room to the rear laundry without crossing a bedroom.</p><p>Two private WCs. Guests would use a suite bathroom. The court takes priority over a third WC in this concept.</p></details>
+<details><summary>Stairs and future floor</summary><p>Two 4′ nominal flights with a 6″ centre wall. At 11′8″ floor to floor, 23 equal rises are about 6.09″ each. The first flight runs north for 9′2″, the second runs south for 8′4″. Reserve 4′ for both the turn and upper arrival. Keep the first-floor opening clear of the dining court.</p></details>
+<details><summary>Area and assumptions</summary><p>Front 17′ + block 51′ + rear 11′ = 79′. West path 3′ + block 29′ = 32′. The 1,479 sq ft block less 56 sq ft clear court gives 1,423 sq ft including walls. Separate laundry 49 sq ft and porch 60 sq ft leave 996 sq ft outdoors including the court.</p><p>Dimensions use 6″ finished walls and an unobstructed boundary. Keep porch, interior and west path at +1′ with two 6″ rises from the front and two down to the rear. Verify survey, drainage, tree roots, vehicle turns, column grid, setbacks, ventilation and future floor loads locally before construction.</p></details>
+<p>Concept B.1 · One drawing unit equals one foot. Drag to pan, scroll to zoom. Print A3 at 100% for a 1:75 overview. Use the graphic scale to check output.</p></aside></main>
+<script>
+const $=id=>document.getElementById(id),ink='#213f3b',paper='#fffdf7',wood='#e6cba4',sage='#c8d9d1',water='#e0eff2',glass='#3886a1',leaf='#61855c'
+let out=''
+function box(x,y,w,h,c=ink,s='none',r=0){out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width=".052"/>'}
+function line(d,c=ink,w=.055,dash=''){out+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'}
+function txt(x,y,t,z=.58,c=ink,rot=0,weight=500){out+='<text transform="translate('+x+' '+y+') rotate('+rot+')" text-anchor="middle" font-size="'+z+'" font-weight="'+weight+'" stroke="#fffdf7" stroke-width=".15" paint-order="stroke" fill="'+c+'">'+t+'</text>'}
+function group(cls,f,tr=''){out+='<g class="'+cls+'" transform="'+tr+'">';f();out+='</g>'}
+const dim=f=>group('dim',f),furn=f=>group('furn',f)
+function label(x,y,name,size){txt(x,y,name,.63,ink,0,650);if(size)dim(()=>txt(x,y+.76,size,.53,'#306f66'))}
+function win(x,y,w,v=false){group('',()=>{box(0,0,w,.5,'#cdf1fa',glass);line('M0 .25H'+w,glass,.07)},'translate('+x+' '+y+')'+(v?' translate(.5 0) rotate(90)':''))}
+function door(x,y,w,angle=0,flip=1){group('',()=>{box(0,-.5,w,.5,paper);line('M0 0V'+w,'#946230',.11);line('M'+w+' 0A'+w+' '+w+' 0 0 1 0 '+w,'#947653',.05)},'translate('+x+' '+y+') rotate('+angle+') scale('+flip+' 1)')}
+function tree(x,y,r){for(let i=0;i<8;i++){let a=i*Math.PI/4;out+='<circle cx="'+(x+Math.cos(a)*r*.44)+'" cy="'+(y+Math.sin(a)*r*.44)+'" r="'+r*.53+'" fill="'+(i%2?'#97b987':'#a9c69a')+'" stroke="#72976c" stroke-width=".04"/>'}line('M'+(x-r*.45)+' '+y+'h'+r*.9+'m-'+r*.45+' -'+r*.45+'v'+r*.9,leaf,.12)}
+function car(x,y,rot){group('furn',()=>{box(0,0,15,6,'#e5e6e2','#697570',1.25);box(3,.45,9,5.1,'#a8bfc3',ink,.8);box(4.6,.62,6,4.76,'#faf9f5','#697570',.5);line('M1 1V5M14 1V5','#898b84',.16)},'translate('+x+' '+y+') rotate('+rot+')')}
+box(0,0,32,79,'#eeeae0',ink);box(0,62,11,17,'#deeacd');box(25,0,7,11,'#deeacd');box(0,11,3,51,'#d9e7ce')
+for(let i=12;i<61;i+=1.8)box(.39,i,2.22,1.5,'#f8f5ec')
+tree(4.8,73,3.7);tree(8.9,77,1.5);tree(28.6,4,2.8);tree(30,9,1.1)
+box(18,0,7,7);box(18.5,.5,6,6,paper);win(19.5,0,3);door(19,6.5,2.5,180,-1)
+furn(()=>{box(22,.5,2.5,6,wood,ink);for(let y of [1,3.7])box(22.2,y,2.1,2.1,paper,ink,.23)})
+car(1.25,1.5,0);car(29,63,90)
+for(let x of [11.5,14.4])furn(()=>{box(x,71,2.2,6.5,'#dadfdc',ink,.95);box(x+.3,72.5,1.6,3,ink,ink,.6);line('M'+(x-.12)+' 76h2.44',ink,.16)})
+box(0,62,20,3,'#e5dac7',ink);box(16,65,4,1,wood,ink)
+for(let x of [0,18])box(x,10,3,1,wood,ink)
+line('M0 .5V10.5M11 79H17M17 79H20M20.3 79H31.8','#a46b37',.18,' .55 .18')
+label(8.75,4.45,'Rear car','17′6″ × 11′');label(21.1,3.42,'Laundry','6′ × 6′');label(28.6,7.5,'Garden');label(5.5,68,'Tree garden','11′ × 14′');label(14,69,'2 scooters','6′ × 8′');label(26,70,'Front car','12′ × 17′');label(10,63.36,'Level porch','20′ × 3′');txt(18,65.72,'2 up');txt(1.5,10.72,'2 down');txt(19.5,10.72,'2 down')
+txt(1.55,40,'3′ west garden walk',.61,leaf,-90)
+box(3,11,29,51);box(3.5,11.5,28,50,paper)
+box(17.25,11.5,.5,21);box(3.5,24,10.5,.5);box(21,24,10.5,.5)
+for(let x of [3.5,26.5]){box(x,24.5,5,7.5,water);box(x,32,5,.5)}
+for(let x of [8.5,13.5,21,26])box(x,24.5,.5,8)
+for(let x of [9,21.5])box(x,32,4.5,.5)
+for(let x of [14,17.75])box(x,32,3.25,.5)
+door(14,32,3,180,-1);door(21,32,3,180)
+for(let x of [9,23]){box(x,24,3,.5,paper);line('M'+x+' 24.25h3','#ab793d',.1)}
+for(let x of [8.5,26]){box(x,25,.5,2.5,paper);line('M'+(x+.25)+' 25v2.5','#ab793d',.1)}
+win(3,28,2.5,true);win(27.5,32,3);win(3,15,6,true);win(8,11,7);win(18,11,3);win(23,11,7)
+furn(()=>{
+for(let x of [3.5,31.5])group('',()=>{
+box(.1,3.5,6.75,6,sage,ink,.12);box(.33,3.8,1.3,2.5,paper,ink,.18);box(.33,6.65,1.3,2.5,paper,ink,.18);line('M2 3.5v6');for(let y of [1.8,9.7])box(.1,y,1.55,1.55,wood,ink)
+box(0,13,2,2.5,paper,ink,.2);box(0,16,2.2,1.45,paper,ink,.6);box(0,17.7,5,2.8,'#c9e5ec',ink);line('M0 17.7l5 2.8M0 20.5l5 -2.8',glass)
+box(8,13,2,5,wood,ink);box(8.5,18,1.5,2.5,wood,ink);line("M9.87 18.1v2.3",glass,.13);box(8.55,18.65,1,1.2,sage,ink,.22)
+},'translate('+x+' 11.5) scale('+(x===3.5?1:-1)+' 1)')
+})
+for(let x of [10.375,24.625])label(x,22.1,x<17?'Bedroom 1':'Bedroom 2','13′9″ × 12′6″')
+for(let x of [6,29])label(x,27.2,'Bath','5′ × 7′6″')
+for(let x of [11.25,23.75])label(x,28,'Dress','4′6″ × 7′6″')
+for(let x of [15.62,19.37])txt(x,27.7,'3′3″ lobby',.55,ink,-90)
+txt(19.5,12.22,'Rear slider',.49)
+box(3.5,32.5,8.5,4,'#eee2c8',ink)
+box(7.5,36.5,.5,8.333333333333334);
+for(let [x,n] of [[3.5,10],[8,11]]){for(let j=0;j<n;j++)box(x,36.5+j*5/6,4,5/6,'#f3e5ce','#806749')}
+line('M10 45V34.5H5.5V44m-.4-.7.4.7.4-.7M9.6 41l.4-.7.4.7',ink,.12)
+txt(7.75,33.7,'Turn ≈ +6′1″');txt(10.8,40.7,'12 rises',.58,ink,-90);txt(4.7,40.7,'11 rises',.58,ink,-90)
+win(3,33,3,true);win(3,37,6,true)
+box(24,32.5,7.5,8.5);box(24.5,32.5,7,8,'#dcebcf');tree(28.7,36.9,2.35)
+win(24,33,7,true);win(21.6,32,2.2);line("M19 32.28H21.4",glass,.09,".2 .12")
+label(28,38.8,'Sky court','7′ × 8′')
+box(25.5,41,.5,6.5);box(25.5,47.5,6,.5);box(25.5,42,.5,3,paper);win(26.5,40.5,4)
+furn(()=>{box(30,41,1.5,6.5,wood,ink);box(30.2,43.5,1,1.5,'#ba813c',ink,.4)})
+label(28.25,44.1,'Mandir','5′6″ × 6′6″')
+furn(()=>{box(16,36.5,3.25,6.5,wood,ink,.22)
+for(let y of [36.8,39,41.2])for(let x of [14.4,19.35])box(x,y,1.5,1.55,sage,ink,.3)})
+label(17.6,44.45,'Family dining','6 seats · 3′3″ × 6′')
+txt(17.7,34.3,'Private hall',.58)
+box(16,50,.5,11.5);box(20.5,47.5,.5,14);box(21,47.5,.5,.5)
+win(3,51,8,true);win(6,61.5,8);win(23,61.5,6)
+door(3.5,46.5,3,-90,-1)
+door(20,61.5,3,180)
+furn(()=>{
+box(4.2,51,3,9,sage,ink,.36);box(7.2,57,5,3,sage,ink,.3);for(let y of [51.3,54.2,57.1])box(4.8,y,2.26,2.66,'#d5e3dc',ink,.24)
+box(9,52.5,2.3,4.1,wood,ink,.3);box(14.75,51,1.25,8,wood,ink);box(15.64,52,.23,6,ink)
+box(28.5,48,3,3.5,sage,ink);box(29.5,51.5,2,10,wood,ink);box(21,59.5,8.5,2,wood,ink);box(21,49,2,10.5,wood,ink)
+box(21.2,50,1.6,3,water,ink,.15);box(29.7,54,1.6,2.8,paper,ink);for(let x of [30.1,30.85])for(let y of [54.7,56])box(x-.27,y-.27,.54,.54,ink,ink,.27)
+})
+label(10.4,49.6,'Living','12′6″ × 14′6″');label(26,55,'Kitchen','10′6″ × 13′6″');label(30,49.4,'Fridge','3′ × 3′6″')
+label(18.5,55,'Foyer','4′ clear');txt(23.5,48.7,'4′ opening');txt(18.5,62.9,'Entry');txt(5.8,46.2,'Side door')
+dim(()=>{
+function measure(x,y,n,t,rot=0){group('',()=>{line('M0 0h'+n+'M-.18 .22l.36-.44M'+(n-.18)+' .22l.36-.44');txt(n/2,-.25,t,.62)},'translate('+x+' '+y+') rotate('+rot+')')}
+measure(0,-1.2,32,'32′');measure(33.6,79,79,'79′',-90)
+for(let [y,n] of [[11,11],[62,51],[79,17]])measure(-.78,y,n,n+'′',-90)
+measure(0,80.4,3,'3′');measure(3,80.4,29,'29′')
+})
+txt(16,82,'SOUTH   /   STREET',.72);txt(-2.2,40,'WEST   /   STREET',.72,ink,-90);txt(16,-2.9,'B.1     ·     NORTH  ↑',.7)
+for(let i=0;i<10;i++)box(20+i,-3.55,1,.3,i%2?paper:ink,ink)
+txt(25,-2.55,'10 feet',.5)
+group('air',()=>{for(let [x,y,dx,dy] of [[10,10,0,6],[26,10,0,6],[2,17,6,0],[2,35,5,0],[28,36,-7,0],[28,34,0,-5],[28,38,0,5],[2,55,7,0],[10,64,0,-6],[26,64,0,-6],[21,0,0,4],[23,34,0,-5]]){
+group('',()=>{let l=Math.hypot(dx,dy);line('M0 0H'+l+'m-.85-.48.85.48-.85.48','#c27715',.23)},'translate('+x+' '+y+') rotate('+Math.atan2(dy,dx)*180/Math.PI+')')}})
+const map=$('map');map.innerHTML=out
+let bounds=[-4,-4,40,87],start
+function draw(){map.setAttribute('viewBox',bounds.join(' '))}
+function zoom(k){if(bounds[2]*k<7||bounds[2]*k>70)return;let [x,y,w,h]=bounds;bounds=[x+w*(1-k)/2,y+h*(1-k)/2,w*k,h*k];draw()}
+for(let b of document.querySelectorAll('[data-area]'))b.onclick=()=>{bounds=[[-4,-4,40,87],[-1,0,34,34],[1,29,32,22],[-1,45,34,35]][+b.dataset.area];for(let t of document.querySelectorAll('[data-area]'))t.setAttribute('aria-pressed',t===b);draw()}
+for(let [id,cl] of [['dims','off'],['furn','bare'],['light','lit']])$(id).onclick=()=>{map.classList.toggle(cl);$(id).setAttribute('aria-pressed',$(id).getAttribute('aria-pressed')!=='true')}
+map.onwheel=e=>{e.preventDefault();zoom(e.deltaY>0?1.12:.89)}
+map.onpointerdown=e=>{map.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY,...bounds]}
+map.onpointermove=e=>{if(!start)return;let [a,b,x,y,w,h]=start,k=map.getScreenCTM().a;bounds=[x+(a-e.clientX)/k,y+(b-e.clientY)/k,w,h];draw()}
+map.onpointerup=map.onpointercancel=()=>start=null
+let old,oldClass;window.onbeforeprint=()=>{oldClass=map.getAttribute('class')||'';map.setAttribute('class','');old=bounds;bounds=[-4,-4,40,87];draw()};window.onafterprint=()=>{bounds=old;map.setAttribute("class",oldClass);draw()}
+</script></html>

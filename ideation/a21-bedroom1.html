@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A2.1 · Bedroom 1 study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#173e37;font:15px/1.5 system-ui}header,nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{padding:13px 3%;background:#143e38;color:white;justify-content:space-between}a{color:inherit}header a{margin-left:15px}main{display:grid;grid-template-columns:minmax(0,1fr) 345px;max-width:1480px;margin:auto}article{min-width:0}nav{padding:10px;justify-content:center}button{border:1px solid #bccbc4;background:white;border-radius:7px;color:#17493e;font:inherit;padding:6px 10px;cursor:pointer}button[aria-pressed=true]{background:#175748;color:white}svg{width:100%;height:calc(100dvh - 120px);display:block;touch-action:none;cursor:grab;font: .57px Arial;user-select:none}aside{background:#fffdf8;padding:24px;max-height:calc(100dvh - 50px);overflow:auto}h1{font:34px/1.05 Georgia;margin:12px 0}small{letter-spacing:1.5px;color:#97622f}p{margin:12px 0}strong{font-weight:650}table{width:100%;font-size:14px;border-collapse:collapse}td{padding:7px 0;border-bottom:1px solid #dfded5}td+td{text-align:right}details{padding:10px 0;border-bottom:1px solid #ddd}summary{cursor:pointer;font-weight:650}.off .dim,.bare .furn,.air{display:none}.lit .air{display:block}.lit .furn{opacity:.46}
+@media(max-width:800px){main{display:block}aside{max-height:none}svg{height:80dvh}button{font-size:13px;padding:5px 7px}header{font-size:13px}}
+@page{size:A3 portrait;margin:10mm}@media print{header,nav,aside{display:none}main{display:block}svg{width:162.56mm;height:353.568mm;margin:auto}body{background:white}}
+</style>
+
+<style>main{grid-template-columns:minmax(0,1fr) 320px}svg{height:auto;max-height:80vh;cursor:default;touch-action:auto}article{padding:10px}button{font-size:14px}aside{max-height:none}h1{font-size:27px}@media(max-width:800px){main{display:block}}@media print{aside{display:block}svg{width:100%;height:auto}}</style>
+
+<style>svg{height:min(78vh,910px);max-height:none}nav{justify-content:center}aside{padding:20px}.highlight{background:#e4eee1;padding:12px;border-radius:8px}td{font-size:13px}td:nth-child(2){text-align:right;padding-right:10px}th{text-align:right;font-size:12px}th:first-child{text-align:left}#notes{font-size:14px}button{font-size:13px}@media(max-width:800px){svg{height:auto}}</style>
+
+<style>nav{gap:5px;justify-content:center}button{padding:7px 9px}#map{height:76vh}#facts td{text-align:right;padding:7px 3px}#facts td:first-child{text-align:left}th{font-size:12px;text-align:right}th:first-child{text-align:left}aside{max-height:none}h1{font-size:27px}@media(max-width:800px){#map{height:auto}}</style>
+
+<header><b>A2.1　 /　 BEDROOM 1 STUDY</b><a href="a21-bedroom1-previous.html">Previous study</a><a href="../view.html#a21">Original plan</a></header>
+<main><article><nav><button id="full" onclick="draw(false)">15′ · Full porch</button><button id="part" onclick="draw(true)">15′ · Shower extension</button><button id="dim" onclick="marks=!marks;draw(ext)">Dimensions</button></nav>
+<svg id="map" viewBox="-2.2 -2.5 18.6 23.5" aria-label="North-up Bedroom 1 with southeast entrance and rear porch"></svg></article>
+<aside><small>IDEATION　 /　 BEDROOM 1</small><h1>13′9″ × 15′</h1>
+<p>6′9″ × 6′ bed, 8′ × 2′ sliding wardrobe and a 3′ entry hinged at the southeast corner. The former dressing area opens to the porch.</p>
+<table id="facts"></table>
+<p class="highlight" id="msg"></p>
+<p><b>Two ways to use the recovered 3′6″</b></p><p>The full porch keeps the whole 43 sq ft L bath inside the 15′ depth. The selected concept moves the entire L bath 3′ north. The 5′ × 3′ shower occupies the porch strip. Both stay within the old A2.1 rear building line.</p>
+<p>The wardrobe moves 2′3″ south, leaving 3″ before the doorway. The door swings along the south wall. The porch access is a proposed glazed slider. The yard steps and structural post size are still to be detailed.</p>
+<a href="bath22.html">Option D bathroom detail</a></aside></main>
+<script>
+const $=id=>document.getElementById(id),ink='#213f3b',paper='#fffdf7',wood='#e6cba4',sage='#c8d9d1',water='#e0eff2',glass='#3886a1',leaf='#61855c'
+let out=''
+function box(x,y,w,h,c=ink,s='none',r=0){out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width=".052"/>'}
+function line(d,c=ink,w=.055,dash=''){out+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'}
+function txt(x,y,t,z=.58,c=ink,rot=0,weight=500){out+='<text transform="translate('+x+' '+y+') rotate('+rot+')" text-anchor="middle" font-size="'+z+'" font-weight="'+weight+'" stroke="#fffdf7" stroke-width=".15" paint-order="stroke" fill="'+c+'">'+t+'</text>'}
+function group(cls,f,tr=''){out+='<g class="'+cls+'" transform="'+tr+'">';f();out+='</g>'}
+const dim=f=>group('dim',f),furn=f=>group('furn',f)
+function label(x,y,name,size){txt(x,y,name,.63,ink,0,650);if(size)dim(()=>txt(x,y+.76,size,.53,'#306f66'))}
+function win(x,y,w,v=false){group('',()=>{box(0,0,w,.5,'#cdf1fa',glass);line('M0 .25H'+w,glass,.07)},'translate('+x+' '+y+')'+(v?' translate(.5 0) rotate(90)':''))}
+function door(x,y,w,angle=0,flip=1){group('',()=>{box(0,-.5,w,.5,paper);line('M0 0V'+w,'#946230',.11);line('M'+w+' 0A'+w+' '+w+' 0 0 1 0 '+w,'#947653',.05)},'translate('+x+' '+y+') rotate('+angle+') scale('+flip+' 1)')}
+function tree(x,y,r){for(let i=0;i<8;i++){let a=i*Math.PI/4;out+='<circle cx="'+(x+Math.cos(a)*r*.44)+'" cy="'+(y+Math.sin(a)*r*.44)+'" r="'+r*.53+'" fill="'+(i%2?'#97b987':'#a9c69a')+'" stroke="#72976c" stroke-width=".04"/>'}line('M'+(x-r*.45)+' '+y+'h'+r*.9+'m-'+r*.45+' -'+r*.45+'v'+r*.9,leaf,.12)}
+function car(x,y,rot){group('furn',()=>{box(0,0,15,6,'#e5e6e2','#697570',1.25);box(3,.45,9,5.1,'#a8bfc3',ink,.8);box(4.6,.62,6,4.76,'#faf9f5','#697570',.5);line('M1 1V5M14 1V5','#898b84',.16)},'translate('+x+' '+y+') rotate('+rot+')')}
+
+
+
+
+function ft(v){const n=Math.round(v*12);return Math.floor(n/12)+'′'+(n%12?n%12+'″':'')}
+function span(x,y,w,title,vertical=false){
+if(!marks)return
+group('',()=>{line('M0 0H'+w+'M0 -.14v.28M'+w+' -.14v.28','#237361',.043);txt(w/2,-.08,title,.39,'#196354')},'translate('+x+' '+y+') rotate('+(vertical?-90:0)+')')}
+
+let marks=true,ext=false
+function draw(v){
+ext=v;out=''
+for(let [k,on] of Object.entries({full:!v,part:v,dim:marks}))$(k).setAttribute('aria-pressed',on)
+const a=v?.5:3.5,top=a+7,gap=(18.5-top-6)/2,y=top+gap
+box(-.5,-.5,14.75,19.5,ink);box(-.5,-.5,14.25,3.5,'#ebdcc1',ink);box(0,3.5,13.75,15,paper)
+txt(6.875,-1.9,'NORTH ↑   /   REAR YARD',.44)
+txt(6.875,20.48,'SOUTH   /   STAIR WALL',.42)
+span(0,19.86,13.75,'13′9″');span(-1.05,18.5,15,'15′',true);span(-1.05,3,3.5,'3′6″',true)
+if(v)box(-.5,0,6,3.5,ink)
+label(v?9.65:6.87,1,'Rear porch',v?'8′3″ × 3′6″':'13′9″ × 3′6″')
+win(8.75,3,4.75);line('M9 3.23h3l-.3-.14','#286d68',.085);txt(11.1,4.15,'Glazed slider',.39)
+win(-.5,v?8.5:10.75,6,true)
+group('',()=>{
+box(0,0,5.5,3.5,ink);box(0,3,8.5,4,ink)
+box(0,0,5,3,'#c2dfe5',ink);box(0,3,8,3.5,water)
+line('M0 0l5 3M5 0L0 3',glass);win(-.5,.35,2,true)
+txt(2.5,1.38,'Shower',.45);txt(2.5,1.97,'5′ × 3′',.4)
+box(.75,6.5-26/12,1.5,26/12,paper,ink,.6);box(.75,6.5-5/12,1.5,5/12,paper,ink,.08)
+box(62/12,6.5-10/12,22/12,10/12,paper,ink,.17)
+txt(4.42,4.1,'Bath · Option D',.47);txt(4.42,4.75,'8′ × 3′6″',.4)
+door(8.5,3+1/12,2.5,-90,-1)
+},'translate(0 '+a+')')
+door(13.75,18.5,3,90,-1);txt(15.14,17,'Entry',.44)
+box(11.75,7.25,2,8,wood,ink);line('M11.87 7.35v4.1M12 11.05v4.1','#97633b',.06)
+txt(12.94,11.25,'Sliding wardrobe · 8′ × 2′',.44,ink,-90)
+box(0,y,6.75,6,sage,ink,.14)
+for(let j of [.25,3.1])box(.2,y+j,1.2,2.65,paper,ink,.16)
+line('M1.7 '+y+'v6')
+txt(4,y+2.9,'Bed',.53);txt(4,y+3.52,'6′9″ × 6′',.44)
+if(v){for(let z of [top,y+6])box(0,z,6.75,gap,'#e1efdf');txt(1.6,top+1.32,'North',.44);txt(1.6,y+7.32,'South',.44)}
+span(4,y,gap,ft(gap),true);span(4,18.5,gap,ft(gap),true);span(6.75,y+2.5,5,'5′')
+$('map').innerHTML=out
+$('facts').innerHTML=[['Sleeping depth',ft(18.5-top)],['Total bedside space',ft(2*gap)],['North of bed',ft(gap)],['South of bed',ft(gap)],['Foot to wardrobe','5′'],['Rear porch',v?'8′3″ × 3′6″':'13′9″ × 3′6″']].map(([n,t])=>'<tr><td>'+n+'</td><td>'+t+'</td></tr>').join('')
+$('msg').textContent=v?'11′ sleeping depth − 6′ bed = 5′ of clearance. Split equally, that gives 2′6″ north and south.':'Only 1′ on either side of the bed. Select Shower extension to compare a more spacious arrangement.'
+}
+draw(true)</script></html>

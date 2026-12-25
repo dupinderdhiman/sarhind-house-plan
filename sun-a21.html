@@ -45,7 +45,7 @@ function change(i){
  $('stage').classList.toggle('plan',!i);const bg=$('base').style,pos=i-6
  $('tour').href='walk-a21.html#'+names[last].toLowerCase()
  if(!i)bg.background='url(sun-zone.svg) center/100% 100%'
- else if(modeView==='model'||pos<0)bg.background='url(ideation/'+key+(modeView==='model'?'-model.png':'-photo21.png')+') center/100% 100%'
+ else if(modeView==='model'||pos<0)bg.background='url('+(modeView==='model'?'measured21/':'ideation/')+key+(modeView==='model'?'-model.png':'-photo21.png')+') center/100% 100%'
  else bg.background='url(camera21-'+(pos<4?1:2)+'.png) '+(pos%2?'99.8%':'0.2%')+' '+(pos%4>=2?'99.8%':'0.2%')+' / 200.5% 200.5% no-repeat'
  can.width=i?540:300;can.height=i?360:340
  if(i&&!maps[key]&&!document.querySelector('script[src="sun-'+key+'.js"]')){let s=document.createElement('script');s.src='sun-'+key+'.js';document.body.append(s)}
@@ -78,7 +78,7 @@ function paint(){
  ctx.putImageData(buf,0,0)
  $('note').textContent=cam&&!dep?'Loading measured surfaces…':cam?labels[cam]+(modeView==='photo'?' · Approximate overlay on a concept photo':' · Measured camera geometry'):'North ↑ · Stair and dining, living, entry and kitchen. The plan shows upper stair surfaces above the WC.'
  let stats=''
- for(const [label,x0,x1,y0,y1,z] of [['Living floor',3.5,15.5,47.75,62.5,0],['Dining floor',7.5,17.25,34.5,46.5,0],['Stair turn',3.5,7.5,30.5,34.5,11*140/276],['Dining table',11.25,14.25,37.75,43.75,2.5],['Front foyer',16,21,51.5,62.5,0],['Kitchen floor',21.5,31.5,48.5,62.5,0]]){
+ for(const [label,x0,x1,y0,y1,z] of [['Living floor',3.5,15.5,47.75,62.5,0],['Dining floor',7.5,17.25,34.5,46.5,0],['Stair turn',3.5,7.5,30.5,34.5,11*140/276],['Dining table',12.25,15.25,37.75,43.75,2.5],['Front foyer',16,21,51.5,62.5,0],['Kitchen floor',21.5,31.5,48.5,62.5,0]]){
  let n=0,c=0
  for(let x=x0+.0625;x<x1;x+=.125)for(let y=y0+.0625;y<y1;y+=.125){
  if(!z&&solids.some(b=>b[2]<3&&x>b[0]&&x<b[3]&&y>b[1]&&y<b[4]))continue

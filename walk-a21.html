@@ -12,7 +12,7 @@
 const views=[
 ['Front approach',18,78],['Front porch',18,65],['Entry to dining',18.5,60.5],['Foyer to front door',18.5,47],
 ['Living from dining',11.8,46.9],['Sofa to TV',6,57],['West living window',14,57],['Living to dining',11.5,58],
-['Hall to stair windows',22,45.7],['Dining to stairs',16.8,44.8],['First flight',17,32.6],['Turn to upper flight',5.6,32.4],
+['Hall to stair windows',22,45.7],['Dining to stairs',17.5,44.8],['First flight',17,32.6],['Turn to upper flight',5.6,32.4],
 ['Dining to kitchen',15,43],['Kitchen to south window',26,49],['Kitchen to dining',27.65,49.2],['Mandir',24,33],
 ['Bedroom 1',16,23],['Bedroom 1 to dressing',13,25],['Dressing nook',14,17],['Attached bath',10,16],
 ['Bedroom 2',19,18],['Bedroom 2 to rear exit',22,22],['Shared WC',29,10],['Bedroom foyer',20,29],
@@ -43,7 +43,7 @@ const a=angles[i],pos=sheets.indexOf(i),style=$('photo').style
 $('sunLink').textContent=a?'Sun · this view':'Sun · living room'
 $('compare').hidden=!a
 $('compare').textContent=measured?'Photo':'Measured model'
-if(a&&measured){style.background='url(ideation/'+a+'-model.png) center/100% 100% no-repeat'}
+if(a&&measured){style.background='url(measured21/'+a+'-model.png) center/100% 100% no-repeat'}
 else if(pos>=0){style.background='url(camera21-'+(pos<4?1:2)+'.png) '+(pos%2?'99.8%':'0.2%')+' '+(pos%4>=2?'99.8%':'0.2%')+' / 200.5% 200.5% no-repeat'}
 $('photo').setAttribute('aria-label',name)
 $('dot').style.left=(x+1)/34*100+'%'

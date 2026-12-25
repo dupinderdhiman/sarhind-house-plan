@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>A2.2 · Shower access</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#193d37;font:15px/1.5 system-ui}header,nav,.tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{background:#153f38;color:white;padding:14px 4%}a{color:inherit}main{max-width:1180px;margin:auto;padding:18px}h1{font:34px Georgia;margin:4px 0 16px}nav{justify-content:start;margin-bottom:14px}button{font:inherit;padding:8px 13px;border:1px solid #bbcbc2;border-radius:7px;background:white;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#176456;color:white}article,aside{background:white;border:1px solid #d8ddd3;border-radius:13px;padding:16px}section{display:grid;grid-template-columns:1fr 330px;gap:14px}svg{display:block;width:100%;font:3px Arial}input{accent-color:#176456}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;padding:9px 4px;border-bottom:1px solid #dbe0d8}td:first-child,th:first-child{text-align:left}tr[data-i]{cursor:pointer}tr.on{background:#e1f2e9}small{color:#4e6d64}h2{font:25px Georgia;margin:5px 0}#result{font:40px Georgia;color:#126957}details{margin:12px 0}summary{cursor:pointer;font-weight:650}.scroll{overflow:auto;margin-top:14px}.scroll table{min-width:595px}#info{background:#f6f3e8;padding:12px;border-radius:7px}.tools{font-size:13px}#pos{flex:1;min-width:90px}@media(max-width:800px){section{display:block}aside{margin-top:10px}main{padding:10px}article{padding:7px}h1{font-size:26px}button{font-size:13px;padding:7px}}
+</style>
+<header><b>A2.2　 /　 BATHROOM STUDY</b><a href="rear-porch22.html">← Rear porch study</a></header>
+<main><h1>From the dresser to the shower</h1><nav id="buttons"></nav>
+<section><article><div class="tools"><label><input type="checkbox" id="route" checked>Clear path</label><label><input type="checkbox" id="dims" checked>Dimensions</label><small>North ↑　·　East entry →</small></div>
+<svg id="drawing" viewBox="-17 -13 161 112" role="img" aria-label="Scaled L-shaped bathroom and shower approach"></svg>
+<div class="tools"><button id="play">▶ Trace path</button><input id="pos" aria-label="Position along the route" type="range" min="0" max="100" value="60"><small>Circle = tested width</small></div></article>
+<aside><small id="tag"></small><h2 id="title"></h2><div id="result"></div><strong>Clear route tested</strong><p id="info"></p><table id="facts"></table></aside></section>
+<article class="scroll"><table><thead><tr><th>Layout</th><th>Area</th><th>Shower</th><th>Main strip</th><th>Turn gap¹</th><th>Route²</th></tr></thead><tbody id="rows"></tbody></table></article>
+<details open><summary>How to read the clearances</summary><p>¹ The gold line measures diagonally from the toilet envelope to the inside corner of the shower opening. The direct horizontal gap is smaller. In A the red line shows the tighter basin-to-door pinch point.</p><p>² The green band traces a moving circle from the dressing room into the shower. Values round down to whole inches. The drawing uses finished inside dimensions, a fully open 2′6″ clear door, a level shower floor and no fixed shower screen. The whole 4′ or 5′ shower edge is open. All options retain the east entry and the porch layout.</p><p>These are geometric tests with assumed fixture footprints. A person using the toilet, door operation, a shower partition, fitting tolerances and waterproofing need separate checks. Confirm actual products and finished clearances with your architect. The A2.2 floor plan is unchanged.</p></details></main>
+<script src="bath-paths.js"></script><script>
+const $=id=>document.getElementById(id),titles=['Current L','Move the toilet','Deeper room','Wider shower'],notes=[
+'The basin projects into the entry. The diagonal beside the toilet is wider than the route past the basin.',
+'Moving the WC to the south helps, but the turn still limits progress. The small hand basin is only 10″ deep.',
+'This fits the 2′6″ route and a deeper basin. Extending south takes 6″ from the north bedside gap, leaving 1′6″ with the bed unchanged.',
+'My preference. Extend the shower 1′ east into the yard recess. Keep both 2′ bedside gaps and the rear parking. A shallow 10″ hand basin is needed. The door limits the route.']
+let i=3,timer
+function ft(n){n=Math.round(n);return (n>=12?Math.floor(n/12)+'′':'')+(n%12?n%12+'″':'')}
+const row=(a,b)=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>'
+function draw(){
+let {w,d,door,wc,sink,turn,path,width}=plans[i],end=36+d,s=''
+function rect(x,y,a,b,c,r=0,stroke='none'){s+='<rect x="'+x+'" y="'+y+'" width="'+a+'" height="'+b+'" rx="'+r+'" fill="'+c+'" stroke="'+stroke+'" stroke-width=".34"/>'}
+function line(p,c='#28493f',k=.32,dash=''){s+='<path d="'+p+'" fill="none" stroke="'+c+'" stroke-width="'+k+'" stroke-dasharray="'+dash+'"/>'}
+function text(x,y,v,z=3,c='#173c35',a=0){s+='<text transform="translate('+x+' '+y+') rotate('+a+')" font-size="'+z+'" text-anchor="middle" stroke="#fff" stroke-width=".84" paint-order="stroke" fill="'+c+'">'+v+'</text>'}
+function dim(x,y,n,v,rot=0){s+='<g transform="translate('+x+' '+y+') rotate('+rot+')">';line('M0 0h'+n+'M-1 1l2 -2M'+(n-1)+' 1l2 -2');text(n/2,-1,v);s+='</g>'}
+const wall='#294943'
+rect(-5,-5,w+10,46,wall);rect(-5,31,106,d+10,wall);rect(0,36,96,d,'#f4eee1');rect(0,0,w,36,'#d9eef0')
+for(let j=12;j<w;j+=12)line('M'+j+' 0v36','#b2d5dd',.18)
+for(let j=12;j<36;j+=12)line('M0 '+j+'h'+w,'#b2d5dd',.18)
+rect(-5,4,5,28,'#92c6d2');rect(2,2,w-4,1.3,'#65949c')
+rect(96,door,6,30,'#f4eee1');line('M101 '+door+'h30','#946535',.9);line('M131 '+door+'a30 30 0 0 1 -30 30','#947656',.36,'1 1')
+text(121,door-4,'DRESSING AREA',2.7)
+let [x,y,u,v]=wc;rect(x,y,u-x,v-y,'white',7,wall)
+if(i)rect(x,v-5,u-x,5,'#e0e5de',1,wall);else rect(x,y,5,v-y,'#e0e5de',1,wall)
+text((x+u)/2,(y+v)/2,'WC')
+let [a,b,c,e]=sink;rect(a,b,c-a,e-b,'#dfc6a2',1,wall);rect(a+1,b+1,c-a-2,e-b-2,'white',3,wall);text((a+c)/2,(b+e)/2+1,'Basin',2.65)
+if($('route').checked){
+let p='M'+path.map(q=>q.join(' ')).join('L')
+s+='<path d="'+p+'" fill="none" stroke="#4fb990" stroke-opacity=".24" stroke-linejoin="round" stroke-linecap="round" stroke-width="'+width+'"/>'
+line(p,'#23785b',.58,'1.1 1.2')
+let lengths=path.slice(1).map(([x,y],j)=>Math.hypot(x-path[j][0],y-path[j][1])),t=lengths.reduce((x,y)=>x+y)*$('pos').value/100
+for(let j=0;j<lengths.length;j++){if(t<=lengths[j]+.0001){let [X,Y]=path[j], [U,V]=path[j+1],z=t/lengths[j];s+='<circle cx="'+(X+(U-X)*z)+'" cy="'+(Y+(V-Y)*z)+'" r="'+width/2+'" fill="#388f721c" stroke="#177257" stroke-width=".45"/>';break}t-=lengths[j]}
+}
+text(w/2,10,'SHOWER',3.1);text(w+25,19,'Yard recess',2.8)
+if($('dims').checked){dim(0,-8,w,ft(w));dim(-9,36,36,'3′',-90);dim(-9,end,d,ft(d),-90);dim(0,end+11,96,'8′');dim(137,door+30,30,'2′6″',-90)
+line('M'+u+' '+y+'L'+w+' 36','#ab651b',.79)
+text((w+u)/2-2,(y+36)/2-1,ft(Math.floor(turn)),3.2,'#925009')
+if(i===0){line('M'+c+' '+e+'L96 72','#b14934',.8);text(88,63,'1′10″',3,'#a53422')}
+}
+$('drawing').innerHTML=s
+}
+function choose(j){
+clearInterval(timer);timer=null;$('play').textContent='▶ Trace path';i=j
+let p=plans[i],t=p.wc,r=p.sink
+$('title').textContent=titles[i];$('tag').textContent='OPTION '+ 'ABCD'[i]+(i===3?'　/　RECOMMENDED':'')
+$('result').textContent=ft(p.width);$('info').textContent=notes[i]
+$('facts').innerHTML=row('Toilet envelope',ft(t[2]-t[0])+' × '+ft(t[3]-t[1]))+row('Basin',ft(r[2]-r[0])+' × '+ft(r[3]-r[1]))+row('Horizontal WC gap',ft(p.w-t[2]))+row('North bedside',i===2?'1′6″':'2′')
+$('rows').innerHTML=plans.map(({w,d,width,turn},k)=>'<tr data-i="'+k+'" class="'+(k===i?'on':'')+'"><td>'+ 'ABCD'[k]+' · '+titles[k]+'</td><td>'+(w*36+d*96)/144+' sq ft</td><td>'+ft(w)+' × 3′</td><td>8′ × '+ft(d)+'</td><td>'+ft(Math.floor(turn))+'</td><td><b>'+ft(width)+'</b></td></tr>').join('')
+document.querySelectorAll('nav button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));draw()
+}
+$('buttons').innerHTML=titles.map((v,j)=>'<button onclick="choose('+j+')">'+ 'ABCD'[j]+' · '+v+'</button>').join('')
+$('rows').onclick=e=>choose(+e.target.closest('tr').dataset.i)
+$('route').onchange=$('dims').onchange=$('pos').oninput=draw
+$('play').onclick=()=>{if(timer){choose(i);return}$('route').checked=true;$('pos').value=0;$('play').textContent='Pause';timer=setInterval(()=>{$('pos').value=+$('pos').value+1;draw();if(+$('pos').value>=100)choose(i)},44)}
+choose(3)
+</script></html>

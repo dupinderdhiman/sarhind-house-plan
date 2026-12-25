@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bedroom 1 · Clearance study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#183c38;font:15px/1.45 system-ui}header,nav,.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}header{padding:13px 4%;background:#163d38;color:white}a{color:inherit}main{max-width:1270px;margin:15px auto;display:grid;grid-template-columns:1fr 350px;gap:14px;padding:0 12px}article,aside{border:1px solid #dcded7;background:#fffefa;border-radius:14px;padding:16px}nav{justify-content:center}button,select{font:inherit;color:inherit;border:1px solid #bccdc7;padding:7px 10px;border-radius:7px;background:white;cursor:pointer}button[aria-pressed=true]{background:#196154;color:white}svg{width:100%;max-height:calc(100vh - 165px);display:block;margin:8px auto;font:4px Arial}h1{font:29px Georgia;margin:4px 0 12px}small{color:#606f68}input{width:100%;accent-color:#196154}table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 0;border-bottom:1px solid #e2e3dc}td+td{text-align:right;font-weight:650}#focus{background:#f9ead9;color:#87391e;padding:12px;border-radius:9px;margin:14px 0}#focus.good{background:#e1efe6;color:#195441}#gap{font:30px Georgia}p{margin:9px 0}summary{cursor:pointer}details{font-size:13px;margin-top:12px}.line{margin-top:12px}article small{display:block;text-align:center} @media(max-width:800px){main{display:block}aside{margin-top:8px}article{padding:7px}button{font-size:13px}svg{max-height:none}}@media print{header,nav{display:none}main{display:block}svg{height:215mm}article,aside{break-inside:avoid}}
+</style>
+<header><b>SIRHIND　 /　 BEDROOM 1　 /　 IDEATION</b><a href="a21-bedroom1.html">Previous study</a><a href="../view.html#a21">A2.1 plan</a></header>
+<main><article><nav><button id="pdf" onclick="preset(false)">PDF · adjusted bed</button><button id="wide" onclick="preset(true)">Wider bath</button><button id="zoom" onclick="closeup=!closeup;draw()">Shower detail</button><button id="dims" onclick="marks=!marks;draw()">Dimensions</button></nav>
+<svg id="plan" aria-label="Bedroom and attached washroom, north up. Green shows the route from dressing to shower."></svg>
+<small>Finished inside faces · 4½″ partitions · North ↑　/　Green marks the shower route</small></article>
+<aside><small>FIXED ROOM　 /　 206.25 SQ FT</small><h1>13′9″ × 15′</h1>
+<div class="line"><label for="wc">Toilet projection</label><b id="wcsize"></b></div>
+<input id="wc" type="range" min="22" max="32" value="26" step="1" oninput="draw()">
+<small>Finished wall to front of bowl. The PDF omits this dimension.</small>
+<div class="line"><label for="shift">West wall to bed</label><b id="shiftval"></b></div>
+<input id="shift" type="range" min="18" max="36" step="0.5" value="22.5" oninput="draw()">
+<div class="line"><label for="tv">TV projection</label><select id="tv" onchange="draw()"><option value="12">1′ cabinet</option><option value="6">6″ shelf</option><option value="2">2″ wall mount</option></select></div>
+<div id="focus"><b id="gap"></b>　past the toilet<p id="note"></p></div>
+<table id="facts"></table>
+<p id="verdict"></p>
+<details open><summary>What the drawing assumes</summary><p>The bed frame is 6′ × 6′11″. Side clearances apply below the bedside tables. The east table is 18″ wide in the PDF version and 12″ in the alternative. The 11′3″ × 2′ wardrobe has sliding doors. The bath door opens fully against the south wall. The short shower screen leaves 2′6″ clear. Fixture and door dimensions are nominal until checked against products.</p><p>These are geometric gaps. The 2′6″ target is for comparison only. Check the actual door frame, handles, finished walls, shower fittings and wall-mounted cistern depth before building.</p></details>
+</aside></main>
+<script>
+const $=k=>document.getElementById(k),ink='#213d39',paper='#fffefa',wood='#e6ceac',sage='#c6dbd4',blue='#c6e3e8',route='#13755e',rust='#a74323'
+let wide=false,closeup=false,marks=true
+function ft(x){let f=Math.floor(x/12),n=x-f*12;return (f?f+'′':'')+(n? (Math.floor(n)||'')+(n%1?'½':'')+'″':f?'':'0″')}
+function preset(v){wide=v;$('wc').value=v?24:26;$('tv').value=v?2:12;$('shift').value=22.5;draw()}
+function draw(){
+const D=wide?54:48,P=+$('wc').value,T=+$('tv').value,s=+$('shift').value,x=s,y=D+4.5,end=y+83,g=D-P,foot=180-T-end,west=x,east=141-x-72,night=wide?12:18,approach=east-night
+let o=''
+function box(x,y,w,h,f,c='none',r=0){o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width=".45"/>'}
+function path(d,c=ink,w=.45,dash=''){o+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'}
+function text(x,y,t,z=4,c=ink,a=0){o+='<text transform="translate('+x+' '+y+') rotate('+a+')" text-anchor="middle" font-size="'+z+'" stroke="'+paper+'" stroke-width="1.5" paint-order="stroke" fill="'+c+'">'+t+'</text>'}
+function dim(x,y,n,t,vert=false,c=route){if(!marks)return;o+='<g transform="translate('+x+' '+y+') rotate('+(vert?-90:0)+')">';path('M0 0h'+n+'M0 -1.45v2.9M'+n+' -1.45v2.9',c,.55);text(n/2,-.8,t,4.1,c);o+='</g>'}
+box(-9,-9,183,198,ink);box(0,0,165,180,paper)
+box(0,0,112.5,y,ink);box(0,0,108,D,'#e5f0ef')
+box(0,0,42,D,blue);path('M42 0V'+(D-30),'#325f65',1.25)
+box(18,6,6,6,'#fff',ink,3);path('M18 9h6M21 6v6','#689098')
+box(50,0,18,P,'#fff',ink,8);box(50,0,18,6,'#fafafa',ink,1.5);box(53,8,12,P-12,'#e6efec',ink,6)
+text(59,4.7,'WC',3.4)
+box(79,0,21,15,'#fff',ink,2);box(82,3,15,9,blue,ink,4);text(89.5,9,'Basin',3.6)
+box(108,D-30,4.5,30,paper);path('M108 '+D+'h-30',wood,1.3);path('M108 '+(D-30)+'a30 30 0 0 0 -30 30','#9b7043',.48,'1.5 1')
+const mid=(P+D)/2
+path('M124 '+(D-15)+'H98L75 '+mid+'H21V19',route,1.15,'2 1');path('M18 23l3 -4 3 4',route,1)
+text(21,D-11,'Shower',4.3);text(21,D-5,'3′6″ × '+ft(D),3.6)
+text(87,21,'Bath · 9′ × '+ft(D),3.6)
+dim(59,D,g,ft(g),true,g<30?rust:route);dim(40,D,30,'2′6″',true)
+box(51,-9,16,9,blue,ink);box(113,-9,28,9,blue,ink);box(-9,86,9,48,blue,ink)
+path('M51 -4.5h16M113 -4.5h28M-4.5 86v48','#40839c',.75)
+box(141,0,24,135,wood,ink);path('M142.4 1V70M143.6 66V134','#916943',.7)
+for(let j=1;j<4;j++)path('M144 '+j*33.75+'h21','#a98557',.4)
+text(154,68,'Sliding wardrobe · 11′3″ × 2′',4.3,ink,-90)
+text(126.75,12,'Dressing',3.8);dim(112.5,21,28.5,'2′4½″')
+box(x,y,72,83,sage,ink,1.5);for(let j of [4,38])box(x+j,y+3,30,14,paper,ink,3)
+path('M'+x+' '+(y+21)+'h72','#6f9689')
+for(let a of [x-18,x+72]){let n=a<x?18:night;box(a,y,n,18,wood,ink,1);box(a+n/2-4,y+5,8,8,paper,ink,4)}dim(x+72+night,y+10,approach,ft(approach),false,approach<30?rust:route)
+text(x+36,y+43,'Bed',5.5);text(x+36,y+51,'6′ × 6′11″')
+dim(0,y+52,west,ft(west));dim(x+72,y+52,east,ft(east))
+box(x+12,180-T,48,T,wood,ink);box(x+15,178,42,2,ink)
+text(x+36,T===2?186:179-T/2,'TV',3.7)
+dim(x+36,180-T,foot,ft(foot),true)
+box(165,139,9,36,paper);path('M165 175h-36','#9b7043',1);path('M165 139a36 36 0 0 0 -36 36','#9b7043',.5,'2 1');text(154,162,'Entry · 3′',4)
+if(!closeup)dim(0,-14,165,'13′9″',false,ink);if(!closeup)dim(-14,180,180,'15′',true,ink)
+if(closeup){dim(0,-14,108,'9′');dim(-14,D,D,ft(D),true);text(59,D+11,'Wall to bowl '+ft(P)+' · clear '+ft(g),3.7)}
+$('plan').setAttribute('viewBox',closeup?'-18 -21 156 95':'-21 -23 205 218');$('plan').innerHTML=o
+$('wcsize').textContent=P+'″';$('shiftval').textContent=ft(s)
+$('focus').className=g>=30?'good':''
+$('gap').textContent=ft(g)
+$('note').textContent=ft(D)+' bath depth minus '+ft(P)+' toilet depth. '+(g<30?ft(30-g)+' short of the 2′6″ target.':'The shower opening is 2′6″.')
+$('facts').innerHTML=[['West of bed',west],['East to wardrobe',east],['Foot to TV',foot],['Foot to bare wall',180-end],['Past east nightstand',approach],['Dressing passage',28.5],['Bath door opening',30],['Shower opening',30],['Narrowest straight gap¹',Math.min(approach,28.5,g,30)]].map(([k,v])=>'<tr><td>'+k+'</td><td>'+ft(v)+'</td></tr>').join('')
+$('verdict').textContent='¹ Includes the nightstand and dressing passage. '+(wide?'The extra 6″ for the bath comes from the foot of the bed. A slim TV mount recovers 10″ compared with the cabinet.':'Try Wider bath to compare a 4′6″ bath, a 24″ toilet and a slim TV mount.')
+for(let [id,v] of Object.entries({pdf:!wide,wide,zoom:closeup,dims:marks}))$(id).setAttribute('aria-pressed',v)
+$('zoom').textContent=closeup?'Whole room':'Shower detail'
+}
+if(location.search.includes('wide=1'))preset(true);else draw()
+</script></html>
